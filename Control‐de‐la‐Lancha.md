@@ -2,7 +2,8 @@
 
 ## 📋 Introducción
 
-Esta guía explica cómo controlar la lancha WAM-V en el simulador VRX usando ROS 2, tanto con control manual como con comandos directos.
+Esta guía explica cómo controlar la lancha WAM-V en el simulador VRX usando ROS 2, tanto con control
+manual como con comandos directos.
 
 ---
 
@@ -25,8 +26,8 @@ Este proyecto permite controlar un sistema de propulsores mediante comandos desd
 
 ## 🎮 Controles
 
-| Tecla       | Acción              | Descripción                                          |
-|-------------|---------------------|------------------------------------------------------|
+| Tecla       | Acción                | Descripción                                          |
+|-------------|-----------------------|------------------------------------------------------|
 | `i`         | ⬆️ Adelante          | Ambos propulsores avanzan                            |
 | `k`         | ⏹️ Detener           | Ambos propulsores se detienen                        |
 | `j`         | ⬅️ Girar izquierda   | Propulsor derecho avanza, izquierdo retrocede        |
@@ -35,7 +36,6 @@ Este proyecto permite controlar un sistema de propulsores mediante comandos desd
 | `z`         | 💪 Disminuir potencia| Reduce la fuerza en un **-10%**                      |
 | `Ctrl + C`  | ❌ Salir             | Detiene los propulsores y cierra el programa         |
 
----
 
 ## 🛠️ Requisitos
 
