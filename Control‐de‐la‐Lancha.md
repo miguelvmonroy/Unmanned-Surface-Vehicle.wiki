@@ -120,3 +120,27 @@ Permite mover y girar el vehículo ajustando la potencia de cada motor en tiempo
 | `Ctrl+C`  | ❌ Salir             | Detiene y cierra el control         |
 
 ---
+
+## 🚀 Uso
+
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/tu-usuario/tu-repo.git
+   cd tu-repo
+Ejecuta el programa:
+
+bash
+python control.py
+Usa las teclas indicadas para controlar los propulsores.
+
+
+⚙️ Requisitos
+Python 3.x
+
+Biblioteca keyboard (instalar con pip install keyboard)
+
+📌 Notas
+La potencia se ajusta en pasos del 10% sobre el valor máximo.
+
+El sistema está diseñado para vehículos con tracción diferencial (dos motores independientes).
+
