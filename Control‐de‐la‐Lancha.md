@@ -52,3 +52,12 @@ Ejecuta el script principal y usa las teclas indicadas para controlar los propul
 ```bash
 python control_propulsores.py
 
+
+## 🎮 Notas
+Asegúrate de que los propulsores estén correctamente conectados y calibrados antes de usar.
+
+La potencia se ajusta en pasos del 10% sobre el valor actual.
+
+## Licencia
+Este proyecto es de uso libre para fines educativos y de investigación.
+
