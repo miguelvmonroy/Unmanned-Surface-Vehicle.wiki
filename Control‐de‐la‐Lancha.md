@@ -74,6 +74,7 @@ sudo apt install ros-jazzy-teleop-twist-keyboard
 # Ejecutar (nota: puede no funcionar con WAM-V)
 ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
-⚠️ Nota: Este método estándar usa /cmd_vel, que no es el tópico que escucha la WAM-V. Se recomienda usar el script personalizado teleop_wamv.py.
+⚠️ Nota: Este método estándar usa /cmd_vel, que no es el tópico que escucha la WAM-V. Se recomienda 
+usar el script personalizado teleop_wamv.py.
 
 
