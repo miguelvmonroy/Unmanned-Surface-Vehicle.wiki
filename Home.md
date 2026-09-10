@@ -43,3 +43,28 @@ Las contribuciones son bienvenidas. Consulta la guía de [Contribuciones](Contri
 ---
 
 *Última actualización: Septiembre 2026*
+
+
+
+🤝 Contribuciones
+Las contribuciones son bienvenidas. Por favor, sigue los siguientes pasos:
+
+Fork el proyecto
+
+Crea tu rama de características (git checkout -b feature/AmazingFeature)
+Commit tus cambios (git commit -m 'Add some AmazingFeature')
+Push a la rama (git push origin feature/AmazingFeature)
+Abre un Pull Request
+
+Consulta la [Guía de Contribuciones](https://github.com/miguelvmonroy/lancha-autonoma/wiki/Contribuciones) para más detalles.
+
+📄 Licencia
+Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](https://license/) para más detalles.
+
+
+📞 Contacto
+Miguel V. Monroy
+📧 miguel.v.monroy@gmail.com
+🔗 [GitHub](https://github.com/miguelvmonroy)
+
+⭐ Si te gusta este proyecto, no olvides darle una estrella en GitHub!
