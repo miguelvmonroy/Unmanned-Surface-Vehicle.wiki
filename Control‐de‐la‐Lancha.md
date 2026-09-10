@@ -18,10 +18,7 @@ cd ~/vrx_ws/src/vrx/scripts
 Ejecutar el control:
 python3 teleop_wamv.py
 
-# 🚀 Control de Propulsores
 
-Este proyecto permite controlar un sistema de propulsores mediante comandos desde el teclado.
-Ideal para pruebas de robótica, vehículos autónomos o simuladores.
 
 ---
 
@@ -38,26 +35,45 @@ Ideal para pruebas de robótica, vehículos autónomos o simuladores.
 | `Ctrl + C`  | ❌ Salir             | Detiene los propulsores y cierra el programa         |
 
 
-## 🛠️ Requisitos
-
-- Python 3.x
-- Biblioteca `keyboard` (o la que estés usando para capturar teclas)
-
----
-
-## ▶️ Uso
-
-Ejecuta el script principal y usa las teclas indicadas para controlar los propulsores.
-
-```bash
-python control_propulsores.py
 
 
-## 🎮 Notas
-Asegúrate de que los propulsores estén correctamente conectados y calibrados antes de usar.
+## 🎮 Control Directo de Propulsores
+### Avanzar (50% de potencia):
 
-La potencia se ajusta en pasos del 10% sobre el valor actual.
+ros2 topic pub /wamv/thrusters/left/thrust std_msgs/msg/Float64 "{data: 50.0}" --once
+ros2 topic pub /wamv/thrusters/right/thrust std_msgs/msg/Float64 "{data: 50.0}" --once
 
-## Licencia
-Este proyecto es de uso libre para fines educativos y de investigación.
+### Girar izquierda:
+ros2 topic pub /wamv/thrusters/left/thrust std_msgs/msg/Float64 "{data: -50.0}" --once
+ros2 topic pub /wamv/thrusters/right/thrust std_msgs/msg/Float64 "{data: 50.0}" --once
+
+### Girar derecha:
+ros2 topic pub /wamv/thrusters/left/thrust std_msgs/msg/Float64 "{data: 50.0}" --once
+ros2 topic pub /wamv/thrusters/right/thrust std_msgs/msg/Float64 "{data: -50.0}" --once
+
+### Detener:
+ros2 topic pub /wamv/thrusters/left/thrust std_msgs/msg/Float64 "{data: 0.0}" --once
+ros2 topic pub /wamv/thrusters/right/thrust std_msgs/msg/Float64 "{data: 0.0}" --once
+
+
+## 📡 Ver estado de los propulsores
+### Monitorear en tiempo real:
+# Propulsor izquierdo
+ros2 topic echo /wamv/thrusters/left/thrust
+
+# Propulsor derecho
+ros2 topic echo /wamv/thrusters/right/thrust
+
+
+# 🎮 Control por Teclado (Alternativa)
+Si prefieres usar el paquete estándar de ROS 2:
+
+# Instalar (si no está)
+sudo apt install ros-jazzy-teleop-twist-keyboard
+
+# Ejecutar (nota: puede no funcionar con WAM-V)
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+
+⚠️ Nota: Este método estándar usa /cmd_vel, que no es el tópico que escucha la WAM-V. Se recomienda usar el script personalizado teleop_wamv.py.
+
 
