@@ -20,7 +20,8 @@ python3 teleop_wamv.py
 
 # 🚀 Control de Propulsores
 
-Este proyecto permite controlar un sistema de propulsores mediante comandos desde el teclado. Ideal para pruebas de robótica, vehículos autónomos o simuladores.
+Este proyecto permite controlar un sistema de propulsores mediante comandos desde el teclado.
+Ideal para pruebas de robótica, vehículos autónomos o simuladores.
 
 ---
 
