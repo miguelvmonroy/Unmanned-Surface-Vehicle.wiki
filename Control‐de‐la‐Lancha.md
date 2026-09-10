@@ -78,3 +78,45 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 usar el script personalizado teleop_wamv.py.
 
 
+# 🤖 Control de Propulsores
+
+Sistema de control manual para vehículos con propulsores diferenciales.  
+Permite mover y girar el vehículo ajustando la potencia de cada motor en tiempo real.
+
+---
+
+## 🎮 Controles
+
+| Tecla     | Acción               | Descripción |
+|-----------|----------------------|-------------|
+| `i`       | ⬆️ Adelante          | Ambos propulsores avanzan |
+| `k`       | ⏹️ Detener           | Ambos propulsores se detienen |
+| `j`       | ⬅️ Girar izquierda   | Derecho avanza, izquierdo retrocede |
+| `l`       | ➡️ Girar derecha     | Izquierdo avanza, derecho retrocede |
+| `q`       | 💪 Aumentar potencia | +10% de fuerza |
+| `z`       | 💪 Disminuir potencia| -10% de fuerza |
+| `Ctrl+C`  | ❌ Salir             | Detiene y cierra el control |
+
+---
+
+## 🚀 Uso
+
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/tu-usuario/tu-repo.git
+   cd tu-repo
+
+
+## 🎮 Controles
+
+| Tecla     | Acción               | Descripción                         |
+|-----------|----------------------|-------------------------------------|
+| `i`       | ⬆️ Adelante          | Ambos propulsores avanzan           |
+| `k`       | ⏹️ Detener           | Ambos propulsores se detienen       |
+| `j`       | ⬅️ Girar izquierda   | Derecho avanza, izquierdo retrocede |
+| `l`       | ➡️ Girar derecha     | Izquierdo avanza, derecho retrocede |
+| `q`       | 💪 Aumentar potencia | +10% de fuerza                      |
+| `z`       | 💪 Disminuir potencia| -10% de fuerza                      |
+| `Ctrl+C`  | ❌ Salir             | Detiene y cierra el control         |
+
+---
