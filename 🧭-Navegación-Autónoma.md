@@ -33,6 +33,7 @@ cp sydney_regatta.sdf waypoint_race.sdf
 
 ---
 ## 1.2 Agregar las boyas A y B
+```
 Insertar antes de </world> en el archivo waypoint_race.sdf:
 
 
