@@ -40,7 +40,7 @@ Antes de empezar, asegúrate de tener instalado y funcionando:
 
 ### 1.1 Copiar el mundo base
 
-```bash
+```
 cd ~/vrx_ws/src/vrx/vrx_gz/worlds/
 cp sydney_regatta.sdf waypoint_race.sdf
 
@@ -112,7 +112,7 @@ cat > ~/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml << 'EOF'
 EOF
 
 💡 Nota: Esto coloca la lancha 5 metros antes del Punto A, mirando hacia el este (dirección del Punto B).
----
+```
 ## Paso 3: Lanzar la simulación
 
 3.1 Terminal 1: Simulación con bridges
