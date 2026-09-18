@@ -24,7 +24,7 @@ Antes de empezar, asegúrate de tener:
 
 ## 🌊 Paso 1: Crear el mundo con boyas
 
-### 1.1 Copiar el mundo base
+## 1.1 Copiar el mundo base
 
 ```bash
 cd ~/vrx_ws/src/vrx/vrx_gz/worlds/
@@ -32,7 +32,7 @@ cp sydney_regatta.sdf waypoint_race.sdf
 
 
 
-### 1.2 Agregar las boyas A y B
+## 1.2 Agregar las boyas A y B
 Insertar antes de </world> en el archivo waypoint_race.sdf:
 
 
@@ -82,14 +82,14 @@ Insertar antes de </world> en el archivo waypoint_race.sdf:
   </link>
 </model>
 
-### 1.3 Renombrar el mundo
+## 1.3 Renombrar el mundo
 sed -i 's/<world name="sydney_regatta">/<world name="waypoint_race">/' waypoint_race.sdf
 
-### 1.4 Copiar a la carpeta instalada
+## 1.4 Copiar a la carpeta instalada
 cp waypoint_race.sdf ~/vrx_ws/install/share/vrx_gz/worlds/
 
 ## 🎯 Paso 2: Configurar posición inicial de la lancha
-### 2.1 Crear archivo de configuración
+## 2.1 Crear archivo de configuración
 
 cat > ~/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml << 'EOF'
 - model_name: wamv
