@@ -300,11 +300,11 @@ python3 navegacion_ab.py
 
 5.2 Salida esperada
 
-==================================================
+
 🚤 NAVEGACIÓN AUTÓNOMA A→B INICIADA
    Punto A: (-5.0, 0.0)
    Punto B: (50.0, 0.0)
-==================================================
+
 📍 (-10.0, 0.0) | Dist a B: 60.0m | Progreso: 0%
 📍 (-8.9, -0.1) | Dist a B: 58.9m | Progreso: 1%
 📍 (-7.8, -0.1) | Dist a B: 57.8m | Progreso: 3%
