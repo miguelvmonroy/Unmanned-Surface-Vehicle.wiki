@@ -18,7 +18,7 @@
 
 
 
-## 📋 Requisitos previos
+# 📋 Requisitos previos
 
 Antes de empezar, asegúrate de tener instalado y funcionando:
 
