@@ -2,7 +2,7 @@
 
 > Guía completa para hacer navegar la lancha WAM-V de forma autónoma desde el Punto A (boya roja) hasta el Punto B (boya verde) usando ROS 2, Gazebo y VRX.
 
----
+
 
 ## 📑 Tabla de Contenidos
 
@@ -18,7 +18,7 @@
 10. [Mejoras futuras](#-mejoras-futuras)
 11. [Referencias](#-referencias)
 
----
+
 
 ## 📋 Requisitos previos
 
@@ -40,7 +40,7 @@ Antes de empezar, asegúrate de tener instalado y funcionando:
 
 ### 1.1 Copiar el mundo base
 
-```
+
 cd ~/vrx_ws/src/vrx/vrx_gz/worlds/
 cp sydney_regatta.sdf waypoint_race.sdf
 
@@ -99,7 +99,7 @@ sed -i 's/<world name="sydney_regatta">/<world name="waypoint_race">/' waypoint_
 
 1.4 Copiar a la carpeta instalada
 cp waypoint_race.sdf ~/vrx_ws/install/share/vrx_gz/worlds/
----
+
 ## Paso 2: Configurar posición inicial de la lancha
 2.1 Crear archivo de configuración
 
@@ -112,7 +112,7 @@ cat > ~/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml << 'EOF'
 EOF
 
 💡 Nota: Esto coloca la lancha 5 metros antes del Punto A, mirando hacia el este (dirección del Punto B).
-```
+
 ## Paso 3: Lanzar la simulación
 
 3.1 Terminal 1: Simulación con bridges
@@ -150,10 +150,10 @@ Deberías ver:
 
 cat > ~/vrx_ws/src/vrx/scripts/navegacion_ab.py << 'PYEOF'
 #!/usr/bin/env python3
-"""
+
 Nodo de Navegación Autónoma A→B para WAM-V
 Lee la posición real de Gazebo con subprocess y controla los propulsores
-"""
+
 
 import rclpy
 from rclpy.node import Node
