@@ -34,7 +34,7 @@ Antes de empezar, asegúrate de tener instalado y funcionando:
 
 
 
-## Paso 1: Crear el mundo con boyas
+# Paso 1: Crear el mundo con boyas
 
 ### 1.1 Copiar el mundo base
 
