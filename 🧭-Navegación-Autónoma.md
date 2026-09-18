@@ -2,8 +2,6 @@
 
 > Guía completa para hacer navegar la lancha WAM-V de forma autónoma desde el Punto A (boya roja) hasta el Punto B (boya verde) usando ROS 2, Gazebo y VRX.
 
-
-
 ## 📑 Tabla de Contenidos
 
 1. [Requisitos previos](#-requisitos-previos)
@@ -112,7 +110,7 @@ cat > ~/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml << 'EOF'
 EOF
 
 💡 Nota: Esto coloca la lancha 5 metros antes del Punto A, mirando hacia el este (dirección del Punto B).
-
+---
 ## Paso 3: Lanzar la simulación
 
 3.1 Terminal 1: Simulación con bridges
