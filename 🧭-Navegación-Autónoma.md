@@ -308,7 +308,7 @@ python3 navegacion_ab.py
 📍 (-10.0, 0.0) | Dist a B: 60.0m | Progreso: 0%
 📍 (-8.9, -0.1) | Dist a B: 58.9m | Progreso: 1%
 📍 (-7.8, -0.1) | Dist a B: 57.8m | Progreso: 3%
-...
+
 📍 (48.5, -0.2) | Dist a B: 1.6m | Progreso: 97%
 🎉 ¡MISIÓN COMPLETADA!
 
