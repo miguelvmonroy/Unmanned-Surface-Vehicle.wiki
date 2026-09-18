@@ -1,5 +1,5 @@
 ![alt](url)
-<img width="1023" height="552" alt="image" src="https://github.com/user-attachments/assets/5fd644ae-149c-4b42-9c1d-8f3c86e4eb30" />
+<img width="1023" height="552" alt="image" src="https://github.com/user-attachments/assets/3c92cf16-c703-4297-bea5-bced5abb690d" />
 
  🧭 Navegación Autónoma A→B
 
