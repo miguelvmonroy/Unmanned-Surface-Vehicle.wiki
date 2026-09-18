@@ -81,16 +81,15 @@ Insertar antes de </world> en el archivo waypoint_race.sdf:
     </visual>
   </link>
 </model>
----
----
+
 ## 1.3 Renombrar el mundo
 sed -i 's/<world name="sydney_regatta">/<world name="waypoint_race">/' waypoint_race.sdf
----
----
+
+
 ## 1.4 Copiar a la carpeta instalada
 cp waypoint_race.sdf ~/vrx_ws/install/share/vrx_gz/worlds/
----
----
+
+
 ## 🎯 Paso 2: Configurar posición inicial de la lancha
 ## 2.1 Crear archivo de configuración
 
@@ -101,7 +100,7 @@ cat > ~/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml << 'EOF'
     xyz: [-10, 0, 0.5]
     rpy: [0, 0, 0]
 EOF
----
+
 
 
 
