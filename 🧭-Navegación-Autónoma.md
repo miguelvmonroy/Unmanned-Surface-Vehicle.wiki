@@ -1,4 +1,4 @@
-![alt](url)#dddd
+![alt](url)
 <img width="1023" height="552" alt="image" src="https://github.com/user-attachments/assets/5fd644ae-149c-4b42-9c1d-8f3c86e4eb30" />
 
  🧭 Navegación Autónoma A→B
