@@ -113,7 +113,7 @@ EOF
 
 💡 Nota: Esto coloca la lancha 5 metros antes del Punto A, mirando hacia el este (dirección del Punto B).
 
-🚀 Paso 3: Lanzar la simulación
+## 🚀 Paso 3: Lanzar la simulación
 
 3.1 Terminal 1: Simulación con bridges
 
@@ -144,7 +144,7 @@ Deberías ver:
 /wamv/thrusters/left/thrust
 /wamv/thrusters/right/thrust
 
-🐍 Paso 4: Crear el nodo de navegación
+## 🐍 Paso 4: Crear el nodo de navegación
 
 4.1 Crear el archivo
 
@@ -292,7 +292,7 @@ PYEOF
 chmod +x ~/vrx_ws/src/vrx/scripts/navegacion_ab.py
 
 
-🎮 Paso 5: Ejecutar la navegación autónoma
+## 🎮 Paso 5: Ejecutar la navegación autónoma
 5.1 Terminal 2: Navegación
 
 cd ~/vrx_ws/src/vrx/scripts
@@ -312,7 +312,7 @@ python3 navegacion_ab.py
 📍 (48.5, -0.2) | Dist a B: 1.6m | Progreso: 97%
 🎉 ¡MISIÓN COMPLETADA!
 
-🔍 Paso 6: Verificar el progreso
+## 🔍 Paso 6: Verificar el progreso
 
 Ver posición en tiempo real
 watch -n 1 'gz model -m wamv -p 2>&1 | grep -A 2 "Pose"'
