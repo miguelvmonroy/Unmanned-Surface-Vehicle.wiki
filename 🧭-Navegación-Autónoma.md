@@ -36,7 +36,7 @@ Antes de empezar, asegúrate de tener instalado y funcionando:
 
 ---
 
-## 🌊 Paso 1: Crear el mundo con boyas
+## Paso 1: Crear el mundo con boyas
 
 ### 1.1 Copiar el mundo base
 
@@ -100,7 +100,7 @@ sed -i 's/<world name="sydney_regatta">/<world name="waypoint_race">/' waypoint_
 1.4 Copiar a la carpeta instalada
 cp waypoint_race.sdf ~/vrx_ws/install/share/vrx_gz/worlds/
 ---
-## 🎯 Paso 2: Configurar posición inicial de la lancha
+## Paso 2: Configurar posición inicial de la lancha
 2.1 Crear archivo de configuración
 
 cat > ~/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml << 'EOF'
@@ -112,8 +112,8 @@ cat > ~/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml << 'EOF'
 EOF
 
 💡 Nota: Esto coloca la lancha 5 metros antes del Punto A, mirando hacia el este (dirección del Punto B).
-
-## 🚀 Paso 3: Lanzar la simulación
+---
+## Paso 3: Lanzar la simulación
 
 3.1 Terminal 1: Simulación con bridges
 
@@ -292,7 +292,7 @@ PYEOF
 chmod +x ~/vrx_ws/src/vrx/scripts/navegacion_ab.py
 
 
-## 🎮 Paso 5: Ejecutar la navegación autónoma
+## Paso 5: Ejecutar la navegación autónoma
 5.1 Terminal 2: Navegación
 
 cd ~/vrx_ws/src/vrx/scripts
@@ -312,7 +312,7 @@ python3 navegacion_ab.py
 📍 (48.5, -0.2) | Dist a B: 1.6m | Progreso: 97%
 🎉 ¡MISIÓN COMPLETADA!
 
-## 🔍 Paso 6: Verificar el progreso
+## Paso 6: Verificar el progreso
 
 Ver posición en tiempo real
 watch -n 1 'gz model -m wamv -p 2>&1 | grep -A 2 "Pose"'
