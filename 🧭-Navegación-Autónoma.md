@@ -2,22 +2,6 @@
 
 > Guía completa para hacer navegar la lancha WAM-V de forma autónoma desde el Punto A (boya roja) hasta el Punto B (boya verde) usando ROS 2, Gazebo y VRX.
 
-## 📑 Tabla de Contenidos
-
-1. [Requisitos previos](#-requisitos-previos)
-2. [Paso 1: Crear el mundo con boyas](#-paso-1-crear-el-mundo-con-boyas)
-3. [Paso 2: Configurar posición inicial](#-paso-2-configurar-posición-inicial-de-la-lancha)
-4. [Paso 3: Lanzar la simulación](#-paso-3-lanzar-la-simulación)
-5. [Paso 4: Crear el nodo de navegación](#-paso-4-crear-el-nodo-de-navegación)
-6. [Paso 5: Ejecutar la navegación autónoma](#-paso-5-ejecutar-la-navegación-autónoma)
-7. [Paso 6: Verificar el progreso](#-paso-6-verificar-el-progreso)
-8. [Problemas conocidos](#-problemas-conocidos-y-soluciones)
-9. [Tópicos ROS 2](#-tópicos-ros-2-utilizados)
-10. [Mejoras futuras](#-mejoras-futuras)
-11. [Referencias](#-referencias)
-
-
-
 # 📋 Requisitos previos
 
 Antes de empezar, asegúrate de tener instalado y funcionando:
