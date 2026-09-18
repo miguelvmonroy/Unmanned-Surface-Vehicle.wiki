@@ -109,8 +109,11 @@ ros2 launch vrx_gz competition.launch.py \
 
 3.2 Verificar que aparece
 ✅ Gazebo con el mundo waypoint_race
+
 ✅ Boya roja (A) en (-5, 0, 0)
+
 ✅ Boya verde (B) en (50, 0, 0)
+
 ✅ Lancha WAM-V en (-10, 0, 0.5)
 
 
