@@ -32,7 +32,7 @@ Antes de empezar, asegúrate de tener instalado y funcionando:
 
 > 📖 Ver también: [Instalación](Instalación) · [Control de la Lancha](Control-de-la-Lancha)
 
----
+
 
 ## Paso 1: Crear el mundo con boyas
 
