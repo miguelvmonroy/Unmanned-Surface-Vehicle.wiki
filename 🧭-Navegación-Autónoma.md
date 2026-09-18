@@ -1,7 +1,6 @@
 ![alt](url) 🧭 Navegación Autónoma A→B
 <img width="1023" height="552" alt="image" src="https://github.com/user-attachments/assets/3c92cf16-c703-4297-bea5-bced5abb690d" />
 
- 🧭 Navegación Autónoma A→B
 
 > Guía completa para hacer navegar la lancha WAM-V de forma autónoma desde el Punto A (boya roja) hasta el Punto B (boya verde) usando ROS 2, Gazebo y VRX.
 
