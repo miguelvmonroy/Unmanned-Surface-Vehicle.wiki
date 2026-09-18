@@ -98,7 +98,7 @@ sed -i 's/<world name="sydney_regatta">/<world name="waypoint_race">/' waypoint_
 1.4 Copiar a la carpeta instalada
 cp waypoint_race.sdf ~/vrx_ws/install/share/vrx_gz/worlds/
 
-## Paso 2: Configurar posición inicial de la lancha
+## Paso 2: Configurar posición inicial
 2.1 Crear archivo de configuración
 
 cat > ~/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml << 'EOF'
@@ -142,7 +142,7 @@ Deberías ver:
 /wamv/thrusters/left/thrust
 /wamv/thrusters/right/thrust
 
-## 🐍 Paso 4: Crear el nodo de navegación
+## Paso 4: Crear el nodo de navegación
 
 4.1 Crear el archivo
 
