@@ -21,7 +21,7 @@ Antes de empezar, asegúrate de tener:
 > 📖 Ver: [Instalación](Instalación) y [Control de la Lancha](Control-de-la-Lancha)
 
 ---
-
+---
 ## 🌊 Paso 1: Crear el mundo con boyas
 
 ## 1.1 Copiar el mundo base
@@ -29,7 +29,7 @@ Antes de empezar, asegúrate de tener:
 ```bash
 cd ~/vrx_ws/src/vrx/vrx_gz/worlds/
 cp sydney_regatta.sdf waypoint_race.sdf
-
+---
 
 
 ## 1.2 Agregar las boyas A y B
