@@ -11,7 +11,7 @@ manual como con comandos directos.
 
 ### Ubicación del script:
 
-```bash
+
 cd ~/vrx_ws/src/vrx/scripts
 
 
@@ -102,7 +102,7 @@ Permite mover y girar el vehículo ajustando la potencia de cada motor en tiempo
 ## 🚀 Uso
 
 1. Clona el repositorio:
-   ```bash
+
    git clone https://github.com/tu-usuario/tu-repo.git
    cd tu-repo
 
@@ -124,12 +124,12 @@ Permite mover y girar el vehículo ajustando la potencia de cada motor en tiempo
 ## 🚀 Uso
 
 1. Clona el repositorio:
-   ```bash
+
    git clone https://github.com/tu-usuario/tu-repo.git
    cd tu-repo
 Ejecuta el programa:
 
-bash
+
 python control.py
 Usa las teclas indicadas para controlar los propulsores.
 
