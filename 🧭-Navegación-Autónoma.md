@@ -36,7 +36,7 @@ cp sydney_regatta.sdf waypoint_race.sdf
 
 ## 1.2 Agregar las boyas A y B
 Abre el archivo waypoint_race.sdf e inserta antes de </world>:
-xml
+## xml
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Boyas de Inicio y Meta</h1><p>En el entorno de simulación se utilizan dos boyas como puntos de referencia para definir el inicio y la meta de la trayectoria del vehículo marino autónomo (ASV).</p><ul><li><p><strong>Punto A – Boya Roja:</strong> representa el punto de inicio de la trayectoria.</p></li><li><p><strong>Punto B – Boya Verde:</strong> representa el punto objetivo o meta.</p></li><li><p>Ambas boyas están configuradas como objetos estáticos (<code inline="">static=true</code>).</p></li></ul><h2>Configuración en Gazebo</h2><pre><code class="language-xml">&lt;!-- ============================================ --&gt;
