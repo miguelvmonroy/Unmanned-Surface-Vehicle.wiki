@@ -354,14 +354,14 @@ Causa: Gazebo está saturado procesando la simulación.
 
 Solución: Aumentar el timeout en el script o reducir la carga de sensores.
 
-Problema 2: La lancha deriva y no llega al Punto B
+### Problema 2: La lancha deriva y no llega al Punto B
 Síntoma: La lancha avanza pero se desvía lateralmente.
 
 Causa: El control es proporcional y no hay control de heading real.
 
 Solución: Ver sección "Mejoras futuras".
 
-Problema 3: El parameter_bridge muere con exit code -11
+### Problema 3: El parameter_bridge muere con exit code -11
 Síntoma: Los tópicos ROS 2 no aparecen.
 
 Causa: Segfault por falta de memoria en WSL.
