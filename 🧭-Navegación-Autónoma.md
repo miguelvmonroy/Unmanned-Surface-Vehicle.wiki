@@ -347,7 +347,7 @@ ros2 topic echo /wamv/thrusters/right/thrust
 
 # ⚠️ Problemas conocidos y soluciones
 
-Problema 1: Timeouts con gz model
+### Problema 1: Timeouts con gz model
 Síntoma: El script muestra Error leyendo posición: timed out
 
 Causa: Gazebo está saturado procesando la simulación.
