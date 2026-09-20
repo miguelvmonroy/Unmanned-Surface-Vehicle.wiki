@@ -125,7 +125,9 @@ cat > ~/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml << 'EOF'
     rpy: [0, 0, 0]
 EOF
 
-💡 Nota: Esto coloca la lancha 5 metros antes del Punto A, mirando hacia el este (dirección del Punto B).
+💡 Nota: Esto coloca la lancha 5 metros antes del Punto A, mirando hacia el este.
+
+
 ---
 ## Paso 3: Lanzar la simulación
 
