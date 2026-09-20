@@ -381,3 +381,41 @@ processors=4
 Luego en PowerShell:
 
 wsl --shutdown
+
+# 🚀 Mejoras futuras
+
+## Mejora 1: Control PID completo
+Actualmente el control es simple (proporcional). Un PID completo mejoraría la precisión:
+
+# Próximamente: PID con término integral y derivativo
+correccion = kp * error + ki * integral + kd * derivada
+
+## Mejora 2: Leer heading del IMU
+Usar el IMU para saber la orientación real de la lancha:
+
+from sensor_msgs.msg import Imu
+self.imu_sub = self.create_subscription(Imu, '/wamv/sensors/imu/imu/data', self.imu_callback, 10)
+
+
+## Mejora 3: Múltiples waypoints
+Extender el script para navegar por varios puntos:
+
+self.waypoints = [(-5, 0), (20, 5), (35, -5), (50, 0)]
+# Navegar al waypoint actual, luego al siguiente
+
+# 📊 Parámetros ajustables
+<html>
+<body>
+<!--StartFragment-->
+Parámetro | Default | Descripción
+-- | -- | --
+velocidad | 60.0 | Potencia de propulsores (0-100)
+tolerancia | 2.0 | Distancia para "llegada" (m)
+timeout (subprocess) | 10.0 | Timeout para gz model (s)
+
+<!--EndFragment-->
+</body>
+</html>
+
+
+
