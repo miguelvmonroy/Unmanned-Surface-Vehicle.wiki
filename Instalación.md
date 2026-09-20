@@ -13,7 +13,7 @@
 
 ### Desde PowerShell como administrador:
 
-```powershell
+
 # Habilitar WSL
 wsl --install
 
