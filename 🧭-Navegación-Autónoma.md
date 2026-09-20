@@ -4,6 +4,11 @@
 
 > Guía completa para hacer navegar la lancha WAM-V de forma autónoma desde el Punto A (boya roja) hasta el Punto B (boya verde) usando ROS 2, Gazebo y VRX.
 
+## 📋 Introducción
+Esta guía explica cómo hacer que la lancha **WAM-V navegue automáticamente** del Punto A al Punto B en línea recta, usando ROS 2, Gazebo y VRX.
+
+**Objetivo:** La lancha debe navegar de forma autónoma desde la boya roja (Punto A) hasta la boya verde (Punto B), corrigiendo su rumbo según sea necesario.
+
 # 📋 Requisitos previos
 
 Antes de empezar, asegúrate de tener instalado y funcionando:
