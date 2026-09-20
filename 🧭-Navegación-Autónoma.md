@@ -367,3 +367,17 @@ Síntoma: Los tópicos ROS 2 no aparecen.
 Causa: Segfault por falta de memoria en WSL.
 
 Solución:
+
+# Aumentar memoria en .wslconfig (Windows)
+notepad %USERPROFILE%\.wslconfig
+
+### Agregar:
+
+[wsl2]
+memory=8GB
+processors=4
+
+
+Luego en PowerShell:
+
+wsl --shutdown
