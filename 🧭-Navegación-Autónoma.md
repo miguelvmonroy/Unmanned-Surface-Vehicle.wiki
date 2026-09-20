@@ -37,51 +37,76 @@ cp sydney_regatta.sdf waypoint_race.sdf
 ## 1.2 Agregar las boyas A y B
 Abre el archivo waypoint_race.sdf e inserta antes de </world>:
 
-<!-- ============================================ -->
-<!-- PUNTO A - BOYA ROJA (Inicio)                 -->
-<!-- ============================================ -->
-<model name="buoy_point_a">
-  <static>true</static>
-  <pose>-5 0 0 0 0 0</pose>
-  <link name="link">
-    <visual name="visual">
-      <geometry>
-        <cylinder>
-          <radius>0.5</radius>
-          <length>1.5</length>
-        </cylinder>
-      </geometry>
-      <material>
-        <ambient>1 0 0 1</ambient>
-        <diffuse>1 0 0 1</diffuse>
-        <specular>0.5 0.5 0.5 1</specular>
-      </material>
-    </visual>
-  </link>
-</model>
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Boyas de Inicio y Meta</h1><p>En el entorno de simulación se utilizan dos boyas como puntos de referencia para definir el inicio y la meta de la trayectoria del vehículo marino autónomo (ASV).</p><ul><li><p><strong>Punto A – Boya Roja:</strong> representa el punto de inicio de la trayectoria.</p></li><li><p><strong>Punto B – Boya Verde:</strong> representa el punto objetivo o meta.</p></li><li><p>Ambas boyas están configuradas como objetos estáticos (<code inline="">static=true</code>).</p></li></ul><h2>Configuración en Gazebo</h2><pre><code class="language-xml">&lt;!-- ============================================ --&gt;
+&lt;!-- PUNTO A - BOYA ROJA (Inicio)                 --&gt;
+&lt;!-- ============================================ --&gt;
+&lt;model name="buoy_point_a"&gt;
+  &lt;static&gt;true&lt;/static&gt;
+  &lt;pose&gt;-5 0 0 0 0 0&lt;/pose&gt;
 
-<!-- ============================================ -->
-<!-- PUNTO B - BOYA VERDE (Meta)                  -->
-<!-- ============================================ -->
-<model name="buoy_point_b">
-  <static>true</static>
-  <pose>50 0 0 0 0 0</pose>
-  <link name="link">
-    <visual name="visual">
-      <geometry>
-        <cylinder>
-          <radius>0.5</radius>
-          <length>1.5</length>
-        </cylinder>
-      </geometry>
-      <material>
-        <ambient>0 1 0 1</ambient>
-        <diffuse>0 1 0 1</diffuse>
-        <specular>0.5 0.5 0.5 1</specular>
-      </material>
-    </visual>
-  </link>
-</model>
+  &lt;link name="link"&gt;
+    &lt;visual name="visual"&gt;
+      &lt;geometry&gt;
+        &lt;cylinder&gt;
+          &lt;radius&gt;0.5&lt;/radius&gt;
+          &lt;length&gt;1.5&lt;/length&gt;
+        &lt;/cylinder&gt;
+      &lt;/geometry&gt;
+
+      &lt;material&gt;
+        &lt;ambient&gt;1 0 0 1&lt;/ambient&gt;
+        &lt;diffuse&gt;1 0 0 1&lt;/diffuse&gt;
+        &lt;specular&gt;0.5 0.5 0.5 1&lt;/specular&gt;
+      &lt;/material&gt;
+    &lt;/visual&gt;
+  &lt;/link&gt;
+&lt;/model&gt;
+
+
+&lt;!-- ============================================ --&gt;
+&lt;!-- PUNTO B - BOYA VERDE (Meta)                  --&gt;
+&lt;!-- ============================================ --&gt;
+&lt;model name="buoy_point_b"&gt;
+  &lt;static&gt;true&lt;/static&gt;
+  &lt;pose&gt;50 0 0 0 0 0&lt;/pose&gt;
+
+  &lt;link name="link"&gt;
+    &lt;visual name="visual"&gt;
+      &lt;geometry&gt;
+        &lt;cylinder&gt;
+          &lt;radius&gt;0.5&lt;/radius&gt;
+          &lt;length&gt;1.5&lt;/length&gt;
+        &lt;/cylinder&gt;
+      &lt;/geometry&gt;
+
+      &lt;material&gt;
+        &lt;ambient&gt;0 1 0 1&lt;/ambient&gt;
+        &lt;diffuse&gt;0 1 0 1&lt;/diffuse&gt;
+        &lt;specular&gt;0.5 0.5 0.5 1&lt;/specular&gt;
+      &lt;/material&gt;
+    &lt;/visual&gt;
+  &lt;/link&gt;
+&lt;/model&gt;
+</code></pre><h2>Parámetros</h2>
+Parámetro | Punto A | Punto B
+-- | -- | --
+Nombre | buoy_point_a | buoy_point_b
+Función | Inicio | Meta
+Posición X | -5 m | 50 m
+Posición Y | 0 m | 0 m
+Posición Z | 0 m | 0 m
+Radio | 0.5 m | 0.5 m
+Altura | 1.5 m | 1.5 m
+Color | Rojo | Verde
+Estático | Sí | Sí
+
+<h3>Interpretación de la posición</h3><p>La etiqueta:</p><pre><code class="language-xml">&lt;pose&gt;-5 0 0 0 0 0&lt;/pose&gt;
+</code></pre><p>define la posición y orientación del modelo:</p><pre><code class="language-text">X Y Z Roll Pitch Yaw
+</code></pre><p>Por lo tanto:</p><ul><li><p><strong>Punto A:</strong> <code inline="">(-5, 0, 0)</code></p></li><li><p><strong>Punto B:</strong> <code inline="">(50, 0, 0)</code></p></li></ul><p>La distancia longitudinal entre ambos puntos es de <strong>55 m</strong>, considerando que ambos se encuentran sobre el eje X.</p><p>Esta configuración permite utilizar la boya roja como punto inicial y la boya verde como punto objetivo para evaluar la planificación de trayectoria y el seguimiento de trayectoria del ASV.</p></body></html><!--EndFragment-->
+</body>
+</html>
 
 1.3 Renombrar el mundo
 sed -i 's/<world name="sydney_regatta">/<world name="waypoint_race">/' waypoint_race.sdf
