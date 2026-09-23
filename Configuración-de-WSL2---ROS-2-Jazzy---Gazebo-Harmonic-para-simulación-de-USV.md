@@ -137,25 +137,40 @@ Si en el futuro se requiere mayor rendimiento gráfico, la alternativa es migrar
 
 ## 📚 Comandos de referencia rápida
 
-<html>
-<body>
-<!--StartFragment-->
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/migue/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/migue/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+
 Acción | Comando
 -- | --
-Verificar estado de WSL | wsl --status (PowerShell)
-Verificar canal gráfico | echo $DISPLAY
-Verificar renderizador | glxinfo -B \| grep "OpenGL renderer"
+Verificar estado de WSL | wsl   --status (PowerShell)
+Verificar canal gráfico | echo   $DISPLAY
+Verificar renderizador | glxinfo   -B \| grep "OpenGL renderer"
 Probar ventanas X11 | xeyes
-Activar ROS 2 Jazzy | source /opt/ros/jazzy/setup.bash
-Ver versión de Gazebo | gz sim --version
-Lanzar Gazebo Harmonic | gz sim shapes.sdf
-Apagar WSL | wsl --shutdown (PowerShell)
+Activar ROS 2 Jazzy | source   /opt/ros/jazzy/setup.bash
+Ver versión de Gazebo | gz   sim --version
+Lanzar Gazebo Harmonic | gz   sim shapes.sdf
+Apagar WSL | wsl   --shutdown (PowerShell)
 
-<!--EndFragment-->
+
+
 </body>
+
 </html>
-
-
 
 
 
