@@ -46,8 +46,8 @@ bash
 nvidia-smi
 
 Salida esperada:
-|  NVIDIA GeForce RTX 3050 ...   On       |
-|  46C  P0  XXW / 75W  | XX MiB / 4096MiB |
+ NVIDIA GeForce RTX 3050 ...   On       
+46C  P0  XXW / 75W  | XX MiB / 4096MiB 
 ✅ Si funciona → El driver NVIDIA está expuesto a WSL.
 
 
