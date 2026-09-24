@@ -45,6 +45,180 @@ Accelerated: no
 bash
 nvidia-smi
 
+Salida esperada:
+
++-----------------------------------------+
+|  NVIDIA GeForce RTX 3050 ...   On       |
+|  46C  P0  XXW / 75W  | XX MiB / 4096MiB |
++-----------------------------------------+
+
+✅ Si funciona → El driver NVIDIA está expuesto a WSL.
+
+
+## 1.4 Verificar librerías D3D12
+
+bash
+ls -la /usr/lib/wsl/lib/libd3d12*
+
+Salida esperada:
+
+-r-xr-xr-x ... libd3d12.so
+-r-xr-xr-x ... libd3d12core.so
+
+✅ Si existen → Las librerías están presentes.
+
+## 🎮 Paso 2: Instalar/Actualizar Driver NVIDIA en Windows
+⚠️ IMPORTANTE: El driver se instala en Windows, no en Ubuntu.
+
+Descarga el driver más reciente desde: https://www.nvidia.com/Download/index.aspx
+
+Versión mínima: 570 o superior
+
+Instala el driver en Windows
+
+Reinicia Windows
+
+Verificar después del reinicio:
+
+bash
+nvidia-smi
+
+
+## ⚙️ Paso 3: Configurar ~/.bashrc
+## 3.1 Backup
+bash
+cp ~/.bashrc ~/.bashrc.backup
+
+## 3.2 Eliminar configuración antigua
+bash
+# Eliminar LIBGL_ALWAYS_SOFTWARE (forzaba renderizado por software)
+sed -i '/LIBGL_ALWAYS_SOFTWARE/d' ~/.bashrc
+
+# Eliminar duplicados de ROS setup
+sed -i '/source \/opt\/ros\/jazzy\/setup.bash/d' ~/.bashrc
+sed -i '/source ~\/vrx_ws\/install\/setup.bash/d' ~/.bashrc
+
+## 3.3 Agregar configuración de GPU
+
+bash
+cat >> ~/.bashrc << 'EOF'
+
+# ============================================
+# GPU NVIDIA para WSL2 (D3D12)
+# ============================================
+export GALLIUM_DRIVER=d3d12
+export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+export LIBGL_ALWAYS_SOFTWARE=0
+export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
+
+# ============================================
+# ROS 2 Jazzy + VRX
+# ============================================
+source /opt/ros/jazzy/setup.bash
+source ~/vrx_ws/install/setup.bash
+EOF
+
+## 3.4 Aplicar cambios
+
+bash
+source ~/.bashrc
+
+## ✅ Paso 4: Verificar la GPU
+## 4.1 Ver variables de entorno
+
+bash
+echo "GALLIUM_DRIVER=$GALLIUM_DRIVER"
+echo "MESA_D3D12_DEFAULT_ADAPTER_NAME=$MESA_D3D12_DEFAULT_ADAPTER_NAME"
+echo "LIBGL_ALWAYS_SOFTWARE=$LIBGL_ALWAYS_SOFTWARE"
+
+Salida esperada en Terminal:
+
+
+GALLIUM_DRIVER=d3d12
+MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+LIBGL_ALWAYS_SOFTWARE=0
+
+## 4.2 Verificar el renderizador
+bash
+glxinfo -B | grep -E "renderer|Accelerated|Device"
+
+Salida esperada:
+
+Device: D3D12 (NVIDIA GeForce RTX 3050 Laptop GPU)
+Accelerated: yes
+OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 3050 Laptop GPU)
+✅ Si dice D3D12 (NVIDIA...) → ¡GPU habilitada!
+
+## 🎮 Paso 5: Probar Gazebo con GPU
+## 5.1 Cerrar cualquier simulación
+
+bash
+pkill -f "gz sim"
+pkill -f "ros2"
+
+
+## 5.2 Probar Gazebo puro
+
+bash
+gz sim shapes.sdf
+
+
+Observa:
+
+✅ Abre más rápido
+✅ FPS altos (esquina inferior derecha)
+✅ Renderizado suave
+
+## 5.3 Verificar uso de GPU en tiempo real
+En otra terminal:
+
+bash
+watch -n 1 nvidia-smi
+
+Salida esperada:
+
+|  0  NVIDIA GeForce RTX 3050 ...   |  XX%  |
+| Processes:                        |       |
+|  0   XXXX  G   /ruby              |  ← gz sim
+
+
+✅ Si GPU-Util > 0% y gz sim aparece → ¡GPU en uso!
+
+
+
+## 🚤 Paso 6: Probar VRX con GPU
+## 6.1 Lanzar simulación VRX
+
+bash
+cd ~/vrx_ws
+source install/setup.bash
+ros2 launch vrx_gz competition.launch.py \
+  world:=waypoint_race \
+  config_file:=$HOME/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml \
+  sim_mode:=sim
+
+## 6.2 Monitorear GPU
+
+bash
+watch -n 1 nvidia-smi
+
+Salida esperada:
+
+text
+GPU-Util: 30-60%
+Memory-Usage: 300-800 MiB
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
