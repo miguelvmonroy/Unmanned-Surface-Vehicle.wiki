@@ -33,8 +33,8 @@ rviz2
 
 
 ### Terminal 4 y 5: Thrusters (para mover el WAM-V)
-# Terminal 4
+#### Terminal 4
 ros2 topic pub -r 20 /wamv/thrusters/left/thrust std_msgs/msg/Float64 "data: 300.0"
 
-# Terminal 5
+#### Terminal 5
 ros2 topic pub -r 20 /wamv/thrusters/right/thrust std_msgs/msg/Float64 "data: 300.0"
