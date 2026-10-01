@@ -99,3 +99,14 @@ izquierdo | Derecho | Movimiento
 
 ###  📊 Verificar que funciona
 
+Pose en Gazebo (95 Hz)
+
+timeout 10 ros2 topic hz /wamv/pose
+
+###  Visualizador (20 Hz)
+
+timeout 10 ros2 topic hz /trayectoria_wamv
+
+###  Ver los procesos activos
+
+ps aux | grep -E "gz sim|ros2 launch|visualizar|rviz" | grep -v grep
