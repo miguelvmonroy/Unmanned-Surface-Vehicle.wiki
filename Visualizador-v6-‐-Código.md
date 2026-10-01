@@ -123,30 +123,4 @@ Punto 100 | (-531.59, 162.74)
 ...
 
 
-4. Pulsa **"Save Page"**
 
----
-
-## 📸 Después de crear las 2 páginas, pásame foto del Wiki
-
-Deberías tener:
-
-Pages
-
-├── Home
-
-├── 📋 Configuración de WSL2 ROS 2 Jazzy...
-
-├── 🚗 Control-de-la-Lancha
-
-│ └── Visualizador v6 - Código ← NUEVA
-
-├── ⚡ GPU-Acceleration
-
-├── 📦 Instalación
-
-│ └── Setup Ubuntu Nativo - Proyecto WAM-V ← YA HICISTE
-
-├── 🧭 Navegación Autónoma
-
-└── 🎮 Cómo lanzar el sistema completo ← NUEVA
