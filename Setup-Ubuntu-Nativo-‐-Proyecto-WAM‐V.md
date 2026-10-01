@@ -20,10 +20,15 @@ con una latencia **menor a 20 ms**.
 
 
 nvme0n1 (512 GB) — Windows 11
+
 ├─ p1 (272 MB) EFI Windows
+
 ├─ p2 (16 MB) MSR
+
 ├─ p3 (510 GB) Windows C: (BitLocker)
+
 ├─ p4 (1.2 GB) Recovery
+
 └─ p5 (272 MB) Recovery
 
 nvme1n1 (1 TB) — Ubuntu + Respaldo
