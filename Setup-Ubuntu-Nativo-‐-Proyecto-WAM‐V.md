@@ -62,3 +62,16 @@ sudo curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyr
 echo "deb [signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list
 
 sudo apt update && sudo apt install -y gz-harmonic
+
+
+### VRX (compilado desde source)
+
+mkdir -p ~/vrx_ws/src && cd ~/vrx_ws/src
+
+git clone https://github.com/osrf/vrx.git -b jazzy
+
+cd ~/vrx_ws && rosdep install --from-paths src --ignore-src -r -y
+
+colcon build --merge-install --symlink-install
+
+echo "source ~/vrx_ws/install/setup.bash" >> ~/.bashrc
