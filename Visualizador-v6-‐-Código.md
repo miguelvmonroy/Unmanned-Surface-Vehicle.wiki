@@ -51,3 +51,11 @@ Target Frame: wamv/wamv/base_link
 Distance: 30
 
 Focal Point: X=0, Y=0, Z=0
+
+
+
+### 🛑 Cómo detener todo
+
+En cada terminal, pulsa Ctrl+C.
+
+O en una terminal nueva:
