@@ -32,7 +32,7 @@ nvme0n1 (512 GB) — Windows 11
 
 └─ p5 (272 MB) Recovery
 
-2 Partición 
+###2 Partición 
 
 nvme1n1 (1 TB) — Ubuntu + Respaldo
 
@@ -41,3 +41,12 @@ nvme1n1 (1 TB) — Ubuntu + Respaldo
 ├─ p2 (650 GB) ext4 Xubuntu → /
 
 └─ p3 (280 GB) NTFS Respaldo → /mnt/respaldo
+
+
+
+## 🚀 Instalación de software
+
+### ROS 2 Jazzy
+Terminal
+sudo apt install -y ros-jazzy-desktop ros-dev-tools
+echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
