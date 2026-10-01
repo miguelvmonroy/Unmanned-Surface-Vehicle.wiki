@@ -47,6 +47,9 @@ nvme1n1 (1 TB) — Ubuntu + Respaldo
 ## 🚀 Instalación de software
 
 ### ROS 2 Jazzy
+
 Terminal
+
 sudo apt install -y ros-jazzy-desktop ros-dev-tools
+
 echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
