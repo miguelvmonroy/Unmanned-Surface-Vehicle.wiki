@@ -61,8 +61,13 @@ En cada terminal, pulsa Ctrl+C.
 O en una terminal nueva:
 
 pkill -9 -f "gz sim"
+
 pkill -9 -f "ros2 launch"
+
 pkill -9 -f "parameter_bridge"
+
 pkill -9 -f "visualizar_trayectoria"
+
 pkill -9 -f "rviz2"
+
 pkill -9 -f "ros2 topic pub"
