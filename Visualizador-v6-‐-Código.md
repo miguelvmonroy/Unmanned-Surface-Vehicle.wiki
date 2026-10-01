@@ -109,4 +109,4 @@ timeout 10 ros2 topic hz /wamv/pose
 
 timeout 10 ros2 topic hz /trayectoria_wamv
 
-# Esperado: ~20 Hz
+// Esperado: ~20 Hz
