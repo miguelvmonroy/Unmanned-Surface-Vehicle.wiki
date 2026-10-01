@@ -72,8 +72,7 @@ pkill -9 -f "rviz2"
 
 pkill -9 -f "ros2 topic pub"
 
-
-
+### 🎯 Thrusters: cómo mover el WAM-V
 
 <!DOCTYPE html>
 
