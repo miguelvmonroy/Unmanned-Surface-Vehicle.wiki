@@ -70,3 +70,26 @@ pkill -9 -f "visualizar_trayectoria"
 pkill -9 -f "rviz2"
 
 pkill -9 -f "ros2 topic pub"
+
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+</head>
+
+<body>
+
+izquierdo | Derecho | Movimiento
+-- | -- | --
+300 | 300 | Adelante recto
+500 | 200 | Gira a la derecha
+200 | 500 | Gira a la izquierda
+-300 | -300 | Atrás
+300 | -300 | Gira sobre su eje
+
+
+</body>
+
+</html>
