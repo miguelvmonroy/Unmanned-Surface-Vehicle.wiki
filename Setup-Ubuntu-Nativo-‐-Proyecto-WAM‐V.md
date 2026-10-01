@@ -31,7 +31,11 @@ nvme0n1 (512 GB) — Windows 11
 
 └─ p5 (272 MB) Recovery
 
+
 nvme1n1 (1 TB) — Ubuntu + Respaldo
+
 ├─ p1 (512 MB) EFI Ubuntu → /boot/efi
+
 ├─ p2 (650 GB) ext4 Xubuntu → /
+
 └─ p3 (280 GB) NTFS Respaldo → /mnt/respaldo
