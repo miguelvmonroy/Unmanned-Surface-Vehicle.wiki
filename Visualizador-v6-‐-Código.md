@@ -102,3 +102,11 @@ Frecuencia de la pose
 timeout 10 ros2 topic hz /wamv/pose
 
 // Esperado: ~95 Hz
+
+
+
+###  Frecuencia del visualizador
+
+timeout 10 ros2 topic hz /trayectoria_wamv
+
+# Esperado: ~20 Hz
