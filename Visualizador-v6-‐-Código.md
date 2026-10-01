@@ -21,3 +21,8 @@ ros2 launch vrx_gz competition.launch.py world:=sydney_regatta
 
 source ~/vrx_ws/install/setup.bash
 python3 ~/vrx_ws/src/vrx/scripts/visualizar_trayectoria_v6.py
+
+
+### Terminal 3: RViz2
+source ~/vrx_ws/install/setup.bash
+rviz2
