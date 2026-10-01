@@ -38,3 +38,16 @@ ros2 topic pub -r 20 /wamv/thrusters/left/thrust std_msgs/msg/Float64 "data: 300
 
 #### Terminal 5
 ros2 topic pub -r 20 /wamv/thrusters/right/thrust std_msgs/msg/Float64 "data: 300.0"
+
+
+🎯 Configuración de RViz2 (primera vez)
+
+    Fixed Frame: wamv/wamv/base_link
+
+    Add → By topic → /trayectoria_wamv → Marker
+
+    Target Frame: wamv/wamv/base_link
+
+    Distance: 30
+
+    Focal Point: X=0, Y=0, Z=0
