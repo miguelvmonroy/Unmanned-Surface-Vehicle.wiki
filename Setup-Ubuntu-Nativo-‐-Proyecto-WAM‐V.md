@@ -100,3 +100,6 @@ Estado | ❌ | ✅ 2x margen | —
 </body>
 
 </html>
+
+
+###  🐛 Problemas resueltos
