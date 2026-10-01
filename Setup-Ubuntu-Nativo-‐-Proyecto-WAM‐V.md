@@ -17,3 +17,16 @@ con una latencia **menor a 20 ms**.
 | GPU | NVIDIA GeForce RTX 3050 Mobile |
 
 ## 📦 Distribución de discos
+
+
+nvme0n1 (512 GB) — Windows 11
+├─ p1 (272 MB) EFI Windows
+├─ p2 (16 MB) MSR
+├─ p3 (510 GB) Windows C: (BitLocker)
+├─ p4 (1.2 GB) Recovery
+└─ p5 (272 MB) Recovery
+
+nvme1n1 (1 TB) — Ubuntu + Respaldo
+├─ p1 (512 MB) EFI Ubuntu → /boot/efi
+├─ p2 (650 GB) ext4 Xubuntu → /
+└─ p3 (280 GB) NTFS Respaldo → /mnt/respaldo
