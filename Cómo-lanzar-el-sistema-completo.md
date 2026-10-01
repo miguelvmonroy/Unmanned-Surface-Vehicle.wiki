@@ -17,3 +17,5 @@ ros2 launch vrx_gz competition.launch.py world:=sydney_regatta
 source ~/vrx_ws/install/setup.bash
 
 python3 ~/vrx_ws/src/vrx/scripts/visualizar_trayectoria_v6.py
+
+Espera: mensaje Visualizador v6 iniciado.
