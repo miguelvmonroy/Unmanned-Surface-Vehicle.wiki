@@ -44,8 +44,11 @@ ros2 topic pub -r 20 /wamv/thrusters/right/thrust std_msgs/msg/Float64 "data: 30
 
 ### 🎯 Resultado esperado
 
- #### Gazebo: ### WAM-V moviéndose en el mar
+ #### Gazebo: 
+ WAM-V moviéndose en el mar
 
- #### Terminal 2: Punto 50 | (-532.05, 162.03) cada ~8 seg
+ #### Terminal 2: 
+ Punto 50 | (-532.05, 162.03) cada ~8 seg
 
- #### RViz2: trayectoria naranja dibujándose en curva
+ #### RViz2: 
+ trayectoria naranja dibujándose en curva
