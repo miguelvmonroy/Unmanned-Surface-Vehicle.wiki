@@ -19,3 +19,10 @@ source ~/vrx_ws/install/setup.bash
 python3 ~/vrx_ws/src/vrx/scripts/visualizar_trayectoria_v6.py
 
 Espera: mensaje Visualizador v6 iniciado.
+
+
+### Terminal 3: RViz2
+
+source ~/vrx_ws/install/setup.bash
+
+rviz2
