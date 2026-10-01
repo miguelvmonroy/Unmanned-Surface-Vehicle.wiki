@@ -56,7 +56,7 @@ echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 
 
 ### Gazebo Harmonic 8.15
-
+```bash
 sudo curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
 
 echo "deb [signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list
@@ -65,7 +65,7 @@ sudo apt update && sudo apt install -y gz-harmonic
 
 
 ### VRX (compilado desde source)
-
+```bash
 mkdir -p ~/vrx_ws/src && cd ~/vrx_ws/src
 
 git clone https://github.com/osrf/vrx.git -b jazzy
