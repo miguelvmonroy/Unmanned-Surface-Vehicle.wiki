@@ -26,3 +26,26 @@ Espera: mensaje Visualizador v6 iniciado.
 source ~/vrx_ws/install/setup.bash
 
 rviz2
+
+Primera vez: configurar según Visualizador v6 - Código.
+
+### Terminal 4: Thruster izquierdo
+
+source ~/vrx_ws/install/setup.bash
+
+ros2 topic pub -r 20 /wamv/thrusters/left/thrust std_msgs/msg/Float64 "data: 300.0"
+
+### Terminal 5: Thruster derecho
+
+source ~/vrx_ws/install/setup.bash
+
+ros2 topic pub -r 20 /wamv/thrusters/right/thrust std_msgs/msg/Float64 "data: 300.0"
+
+
+### 🎯 Resultado esperado
+
+ #### Gazebo: WAM-V moviéndose en el mar
+
+ #### Terminal 2: Punto 50 | (-532.05, 162.03) cada ~8 seg
+
+ #### RViz2: trayectoria naranja dibujándose en curva
