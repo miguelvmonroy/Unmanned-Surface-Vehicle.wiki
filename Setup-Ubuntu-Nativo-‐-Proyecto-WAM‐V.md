@@ -75,3 +75,39 @@ cd ~/vrx_ws && rosdep install --from-paths src --ignore-src -r -y
 colcon build --merge-install --symlink-install
 
 echo "source ~/vrx_ws/install/setup.bash" >> ~/.bashrc
+
+
+### 
+
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+	
+	
+	<title></title>
+	<meta name="generator" content="LibreOffice 24.2.7.2 (Linux)"/>
+	<style type="text/css">
+		body,div,table,thead,tbody,tfoot,tr,th,td,p { font-family:"Liberation Sans"; font-size:x-small }
+		a.comment-indicator:hover + comment { background:#ffd; position:absolute; display:block; border:1px solid black; padding:0.5em;  } 
+		a.comment-indicator { background:red; display:inline-block; border:1px solid black; width:0.5em; height:0.5em;  } 
+		comment { display:none;  } 
+	</style>
+	
+</head>
+
+<body>
+
+Números finales |   |   |  
+-- | -- | -- | --
+Métrica | WSL2 (antes) | Ubuntu nativo (ahora) | Objetivo
+Frecuencia pose | 5 Hz | 95 Hz | ≥50 Hz
+Latencia | ~430 ms | ~10 ms | ≤20 ms
+Estado | ❌ | ✅ 2x margen | —
+
+
+</body>
+
+</html>
