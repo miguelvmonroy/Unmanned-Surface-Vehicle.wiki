@@ -85,11 +85,6 @@ echo "source ~/vrx_ws/install/setup.bash" >> ~/.bashrc
 
 <html>
 <head>
-	
-	
-	<title></title>
-	<meta name="generator" content="LibreOffice 24.2.7.2 (Linux)"/>
-	
 </head>
 
 <body>
