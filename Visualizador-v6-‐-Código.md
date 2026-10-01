@@ -110,3 +110,23 @@ timeout 10 ros2 topic hz /wamv/pose
 timeout 10 ros2 topic hz /trayectoria_wamv
 
 // Esperado: ~20 Hz
+
+###   Ver los puntos en el visualizador
+
+Mirar la terminal del v6:
+
+
+Punto 50 | (-532.05, 162.03)
+
+Punto 100 | (-531.59, 162.74)
+
+...
+
+
+4. Pulsa **"Save Page"**
+
+---
+
+## 📸 Después de crear las 2 páginas, pásame foto del Wiki
+
+Deberías tener:
