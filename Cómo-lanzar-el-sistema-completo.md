@@ -80,7 +80,9 @@ pkill -9 -f "ros2 topic pub"
 </head>
 
 <body>
+
 ### 🎯 Thrusters: cómo mover el WAM-V
+
 izquierdo | Derecho | Movimiento
 -- | -- | --
 300 | 300 | Adelante recto
