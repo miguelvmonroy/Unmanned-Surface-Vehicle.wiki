@@ -17,3 +17,8 @@ Script Python que:
 cd ~/vrx_ws
 source install/setup.bash
 ros2 launch vrx_gz competition.launch.py world:=sydney_regatta
+---
+Terminal 2: Visualizador v6
+```bash
+source ~/vrx_ws/install/setup.bash
+python3 ~/vrx_ws/src/vrx/scripts/visualizar_trayectoria_v6.py
