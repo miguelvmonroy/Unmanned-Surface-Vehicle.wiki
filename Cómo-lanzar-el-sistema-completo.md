@@ -127,3 +127,5 @@ Los thrusters no están corriendo. Lanza las Terminales 4 y 5.
 Verifica que Fixed Frame = wamv/wamv/base_link.
 
 ## Tópicos no existen
+
+Falta el source ~/vrx_ws/install/setup.bash en la terminal.
