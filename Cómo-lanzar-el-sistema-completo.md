@@ -10,3 +10,6 @@ ros2 launch vrx_gz competition.launch.py world:=sydney_regatta
 
 
 #### Espera: ~45 segundos a que cargue la ventana de Gazebo.
+
+
+### Terminal 2: Visualizador v6
