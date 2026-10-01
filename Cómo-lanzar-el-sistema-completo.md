@@ -110,3 +110,20 @@ timeout 10 ros2 topic hz /trayectoria_wamv
 ###  Ver los procesos activos
 
 ps aux | grep -E "gz sim|ros2 launch|visualizar|rviz" | grep -v grep
+
+
+###  ⚠️ Problemas comunes
+
+"No aparece el WAM-V en Gazebo"
+
+Espera 45 seg más. La carga es lenta por el mar y las físicas.
+
+"El visualizador no muestra puntos"
+
+Los thrusters no están corriendo. Lanza las Terminales 4 y 5.
+
+"RViz2 no dibuja la trayectoria"
+
+Verifica que Fixed Frame = wamv/wamv/base_link.
+
+"Tópicos no existen"
