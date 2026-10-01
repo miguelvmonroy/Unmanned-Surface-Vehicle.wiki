@@ -18,7 +18,8 @@ con una latencia **menor a 20 ms**.
 
 ## 📦 Distribución de discos
 
-1 Partición 
+### 1 Partición 
+
 nvme0n1 (512 GB) — Windows 11
 
 ├─ p1 (272 MB) EFI Windows
@@ -32,6 +33,7 @@ nvme0n1 (512 GB) — Windows 11
 └─ p5 (272 MB) Recovery
 
 2 Partición 
+
 nvme1n1 (1 TB) — Ubuntu + Respaldo
 
 ├─ p1 (512 MB) EFI Ubuntu → /boot/efi
