@@ -106,14 +106,14 @@ Estado | ❌ | ✅ 2x margen | —
 ###  🐛 Problemas resueltos
 
 
-WSL2 con latencia alta → Migrar a Ubuntu nativo
+1.- WSL2 con latencia alta → Migrar a Ubuntu nativo
 
-Instalador Xubuntu crashea → Usar debootstrap (CLI)
+2.- Instalador Xubuntu crashea → Usar debootstrap (CLI)
 
-BitLocker bloquea → Suspend-BitLocker antes
+3.- BitLocker bloquea → Suspend-BitLocker antes
 
-fstab vacío causaba read-only → Escribir con UUIDs
+4.- fstab vacío causaba read-only → Escribir con UUIDs
 
-/wamv/pose da sensores, no pose del mundo → Usar /world/sydney_regatta/dynamic_pose/info
+5.- /wamv/pose da sensores, no pose del mundo → Usar /world/sydney_regatta/dynamic_pose/info
 
-RViz2 descarta el Marker → frame_id = "wamv/wamv/base_link"
+6.- RViz2 descarta el Marker → frame_id = "wamv/wamv/base_link"
