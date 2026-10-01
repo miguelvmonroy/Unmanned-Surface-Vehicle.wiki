@@ -94,3 +94,11 @@ Izquierdo | Derecho | Movimiento |  
 </body>
 
 </html>
+
+
+###  📊 Verificar que funciona
+Frecuencia de la pose
+
+timeout 10 ros2 topic hz /wamv/pose
+
+# Esperado: ~95 Hz
