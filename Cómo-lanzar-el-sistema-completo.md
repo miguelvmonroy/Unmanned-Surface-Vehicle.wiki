@@ -52,3 +52,21 @@ ros2 topic pub -r 20 /wamv/thrusters/right/thrust std_msgs/msg/Float64 "data: 30
 
  #### RViz2: 
  trayectoria naranja dibujándose en curva
+
+### 🛑 Cómo detener todo
+
+En cada terminal, pulsa Ctrl+C.
+
+O en una terminal nueva:
+
+pkill -9 -f "gz sim"
+
+pkill -9 -f "ros2 launch"
+
+pkill -9 -f "parameter_bridge"
+
+pkill -9 -f "visualizar_trayectoria"
+
+pkill -9 -f "rviz2"
+
+pkill -9 -f "ros2 topic pub"
