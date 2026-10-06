@@ -60,5 +60,27 @@ source ~/vrx_ws/install/setup.bash
 python3 ~/vrx_ws/src/vrx/scripts/controlador_ab.py
 
 
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/migue/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/migue/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+</head>
+<body link="#467886" vlink="#96607D">
+Parámetro | Descripción | Valor por   defecto
+-- | -- | --
+PUNTO_B | Coordenadas destino   (x, y) | (-500.0, 200.0)
+DISTANCIA_LLEGADA | Umbral para   considerar "llegado" | 3.0   m
+POTENCIA_MAX | Potencia máxima de   thrusters | 400
+GANANCIA_ANGULO | Kp para corrección de   rumbo | 1.5
+DISTANCIA_FRENADO | Distancia donde   empieza a frenar | 10.0 m
+</body>
+</html>
 
 
