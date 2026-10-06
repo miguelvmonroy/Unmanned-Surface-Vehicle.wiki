@@ -98,10 +98,7 @@ sed -i 's/PUNTO_B = (-500.0, 200.0)/PUNTO_B = (-480.0, 150.0)/' \
 ###💻 Código fuente
 
 #!/usr/bin/env python3
-"""
 Controlador A->B para WAM-V con parser de orientacion corregido.
-"""
-
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float64
