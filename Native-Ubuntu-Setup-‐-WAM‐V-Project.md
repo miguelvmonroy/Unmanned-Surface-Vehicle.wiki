@@ -1,24 +1,22 @@
-## 🎯 Objetivo
+## 🎯 Objective
 
-Visualizar la trayectoria del **WAM-V** (lancha autónoma) en tiempo real en RViz2,
-con una latencia **menor a 20 ms**.
+Visualize the trajectory of the **WAM-V** (autonomous boat) in real-time in RViz2,
+with a latency of **less than 20 ms**.
 
-**Resultado obtenido:** ✅ Cumple con **2x de margen** (95 Hz, ~10 ms)
+**Result achieved:** ✅ Meets the target with a **2x margin** (95 Hz, ~10 ms)
 
 ---
 
 ## 🖥️ Hardware
 
-| Componente | Especificación |
+| Component | Specification |
 |-----------|---------------|
 | Laptop | ASUS TUF Gaming F15 (FX506HC) |
 | CPU | Intel Core i5-11400H |
 | RAM | 32 GB |
-| GPU | NVIDIA GeForce RTX 3050 Mobile |
+| GPU | NVIDIA GeForce RTX 3050 Mobile | ## 📦 Disc distribution
 
-## 📦 Distribución de discos
-
-### 1 Partición 
+### 1 Partition
 
 nvme0n1 (512 GB) — Windows 11
 
@@ -32,19 +30,19 @@ nvme0n1 (512 GB) — Windows 11
 
 └─ p5 (272 MB) Recovery
 
-###2 Partición 
+###2 Partition
 
-nvme1n1 (1 TB) — Ubuntu + Respaldo
+nvme1n1 (1 TB) — Ubuntu + Backup
 
 ├─ p1 (512 MB) EFI Ubuntu → /boot/efi
 
 ├─ p2 (650 GB) ext4 Xubuntu → /
 
-└─ p3 (280 GB) NTFS Respaldo → /mnt/respaldo
+└─ p3 (280 GB) NTFS Backup → /mnt/backup
 
 
 
-## 🚀 Instalación de software
+## 🚀 Software installation
 
 ### ROS 2 Jazzy
 
@@ -64,7 +62,7 @@ echo "deb [signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://p
 sudo apt update && sudo apt install -y gz-harmonic
 
 
-### VRX (compilado desde source)
+### VRX (compiled from source)
 
 mkdir -p ~/vrx_ws/src && cd ~/vrx_ws/src
 
@@ -77,7 +75,7 @@ colcon build --merge-install --symlink-install
 echo "source ~/vrx_ws/install/setup.bash" >> ~/.bashrc
 
 
-### 
+###
 
 
 
@@ -89,12 +87,12 @@ echo "source ~/vrx_ws/install/setup.bash" >> ~/.bashrc
 
 <body>
 
-Números finales |   |   |  
+Final figures | | |
 -- | -- | -- | --
-Métrica | WSL2 (antes) | Ubuntu nativo (ahora) | Objetivo
-Frecuencia pose | 5 Hz | 95 Hz | ≥50 Hz
-Latencia | ~430 ms | ~10 ms | ≤20 ms
-Estado | ❌ | ✅ 2x margen | —
+Metric | WSL2 (before) | Native Ubuntu (now) | Target
+Pose frequency | 5 Hz | 95 Hz | ≥50 Hz
+Latency | ~430 ms | ~10 ms | ≤20 ms
+Status | ❌ | ✅ 2x margin | —
 
 
 </body>
@@ -103,17 +101,17 @@ Estado | ❌ | ✅ 2x margen | —
 
 
 
-###  🐛 Problemas resueltos
+###  🐛 Resolved issues
 
 
-1.- WSL2 con latencia alta → Migrar a Ubuntu nativo
+1.- WSL2 with high latency → Migrate to native Ubuntu
 
-2.- Instalador Xubuntu crashea → Usar debootstrap (CLI)
+2.- Xubuntu installer crashes → Use debootstrap (CLI)
 
-3.- BitLocker bloquea → Suspend-BitLocker antes
+3.- BitLocker blocks access → Suspend BitLocker first
 
-4.- fstab vacío causaba read-only → Escribir con UUIDs
+4.- Empty fstab caused read-only mode → Write using UUIDs
 
-5.- /wamv/pose da sensores, no pose del mundo → Usar /world/sydney_regatta/dynamic_pose/info
+5.- /wamv/pose returns sensor data, not world pose → Use /world/sydney_regatta/dynamic_pose/info
 
-6.- RViz2 descarta el Marker → frame_id = "wamv/wamv/base_link"
+6.- RViz2 discards the Marker → frame_id = "wamv/wamv/base_link"
