@@ -1,70 +1,70 @@
-# 🚤 Lancha Autónoma - Proyecto de Navegación Autónoma
+# 🚤 Autonomous Boat - Autonomous Navigation Project
 
-Bienvenido al Wiki del proyecto de **Lancha Autónoma** (USV - Unmanned Surface Vehicle).
+Welcome to the **Autonomous Boat** (USV - Unmanned Surface Vehicle) project wiki.
 
-## 🎯 Objetivos del Proyecto
+## 🎯 Project Objectives
 
-1. Desarrollar una lancha autónoma para navegación en entornos acuáticos
-2. Implementar sistemas de control y navegación autónoma
-3. Validar algoritmos mediante simulación en VRX
-4. Transferir a hardware real para pruebas en campo
+1. Develop an autonomous boat for navigation in aquatic environments
+2. Implement control and autonomous navigation systems
+3. Validate algorithms via VRX simulation
+4. Deploy to real hardware for field testing
 
-## 🛠️ Tecnologías Principales
+## 🛠️ Key Technologies
 
-| Tecnología | Versión | Propósito |
+| Technology | Version | Purpose |
 |------------|---------|-----------|
-| ROS 2 | Jazzy | Framework de robótica |
-| Gazebo | Harmonic | Simulador 3D |
-| VRX | Última | Simulador de USV |
-| Python | 3.12 | Scripts de control |
-| C++ | 17 | Nodos de ROS 2 |
+| ROS 2 | Jazzy | Robotics framework |
+| Gazebo | Harmonic | 3D simulator |
+| VRX | Latest | USV simulator |
+| Python | 3.12 | Control scripts |
+| C++ | 17 | ROS 2 nodes |
 
-## 📊 Estado del Proyecto
+## 📊 Project Status
 
-| Módulo | Estado | Progreso |
+| Module | Status | Progress |
 |--------|--------|----------|
-| Simulación VRX | ✅ | 100% |
-| Control manual | ✅ | 100% |
-| Monitoreo de sensores | ✅ | 100% |
-| Navegación autónoma | 🔄 | 40% |
-| Pruebas en hardware | ⏳ | 0% |
+| VRX Simulation | ✅ | 100% |
+| Manual Control | ✅ | 100% |
+| Sensor Monitoring | ✅ | 100% |
+| Autonomous Navigation | 🔄 | 40% |
+| Hardware Testing | ⏳ | 0% |
 
-## 📚 Navegación Rápida
+## 📚 Quick Navigation
 
-- [🔧 Guía de Instalación](Instalación)
-- [🚤 Simulación VRX](Simulación-VRX)
-- [🌊 Perfiles de Mar](Perfiles-de-Mar)
-- [📊 Sensores y Tópicos](Sensores-y-Tópicos)
+- [🔧 Installation Guide](Installation)
+- [🚤 VRX Simulation](VRX-Simulation)
+- [🌊 Sea Profiles](Sea-Profiles)
+- [📊 Sensors and Topics](Sensors-and-Topics)
 
-## 🤝 Contribuciones
+## 🤝 Contributions
 
-Las contribuciones son bienvenidas. Consulta la guía de [Contribuciones](Contribuciones).
+Contributions are welcome. Please check the [Contributions](Contributions) guide.
 
 ---
 
-*Última actualización: Septiembre 2026*
+*Last update: September 2026*
 
 
 
-🤝 Contribuciones
-Las contribuciones son bienvenidas. Por favor, sigue los siguientes pasos:
+🤝 Contributions
+Contributions are welcome. Please follow these steps:
 
-Fork el proyecto
+Fork the project
 
-Crea tu rama de características (git checkout -b feature/AmazingFeature)
-Commit tus cambios (git commit -m 'Add some AmazingFeature')
-Push a la rama (git push origin feature/AmazingFeature)
-Abre un Pull Request
+Create your feature branch (git checkout -b feature/AmazingFeature)
+Commit your changes (git commit -m 'Add some AmazingFeature')
+Push to the branch (git push origin feature/AmazingFeature)
+Open a Pull Request
 
-Consulta la [Guía de Contribuciones](https://github.com/miguelvmonroy/lancha-autonoma/wiki/Contribuciones) para más detalles.
+Check the [Contribution Guide](https://github.com/miguelvmonroy/lancha-autonoma/wiki/Contribuciones) for more details.
 
-📄 Licencia
-Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](https://license/) para más detalles.
+📄 License
+This project is licensed under the MIT License - see the [LICENSE](https://license/) file for details.
 
 
-📞 Contacto
+📞 Contact
 Miguel V. Monroy
 📧 miguel.v.monroy@gmail.com
 🔗 [GitHub](https://github.com/miguelvmonroy)
 
-⭐ Si te gusta este proyecto, no olvides darle una estrella en GitHub!
+⭐ If you like this project, don't forget to star it on GitHub!
