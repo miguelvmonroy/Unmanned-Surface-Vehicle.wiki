@@ -84,8 +84,6 @@ pkill -9 -f "ros2 topic pub"
 
 Left | Right | Movement |
 
--- | -- | -- | --
-
 300 | 300 | Straight ahead |
 
 500 | 200 | Turn right |
