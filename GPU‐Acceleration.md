@@ -96,9 +96,9 @@ sed -i '/source ~\/vrx_ws\/install\/setup.bash/d' ~/.bashrc
 bash
 cat >> ~/.bashrc << 'EOF'
 
-# ============================================
-# NVIDIA GPU for WSL2 (D3D12)
-# ============================================
+============================================
+NVIDIA GPU for WSL2 (D3D12)
+============================================
 export GALLIUM_DRIVER=d3d12
 export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
 export LIBGL_ALWAYS_SOFTWARE=0
