@@ -1,120 +1,119 @@
-# 🔧 Guía de Instalación
+# 🔧 Installation Guide
 
-## 📋 Requisitos del Sistema
+## 📋 System Requirements
 
-- **Sistema Operativo:** Windows 11 con WSL2
-- **Espacio en disco:** 20 GB disponibles
-- **Memoria RAM:** 8 GB mínimo (16 GB recomendado)
-- **Conexión a internet:** Para descarga de paquetes
+- **Operating System:** Windows 11 with WSL2
+- **Disk Space:** 20 GB available
+- **RAM:** 8 GB minimum (16 GB recommended)
+- **Internet Connection:** For downloading packages
 
 ---
 
-## 🪟 Paso 1: Instalar WSL2 en Windows
+## 🪟 Step 1: Install WSL2 on Windows
 
-### Desde PowerShell como administrador:
+### From PowerShell as administrator:
 
 
-# Habilitar WSL
+# Enable WSL
 wsl --install
 
-# Verificar instalación
+# Verify installation
 wsl --status
 
-# Instalar Ubuntu 24.04
+# Install Ubuntu 24.04
 wsl --install -d Ubuntu-24.04
 
-## 🪟 Paso 2: Actualizar Ubuntu
+## 🪟 Step 2: Update Ubuntu
 sudo apt update && sudo apt upgrade -y
 
-## 🪟 Paso 3: Instalar Gazebo Harmonic
-# Agregar repositorio
+## 🪟 Step 3: Install Gazebo Harmonic
+# Add repository
 sudo curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
 
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] 
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg]
 
 http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list > /dev/null
 
-# Instalar
+# Install
 sudo apt update
 sudo apt install gz-harmonic -y
 
-# Configurar gráficos
+# Configure graphics
 echo "export LIBGL_ALWAYS_SOFTWARE=1" >> ~/.bashrc
 source ~/.bashrc
 
-# Agregar repositorio
+# Add repository
 sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
 
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
 
-# Instalar
+# Install
 sudo apt update
 sudo apt install ros-jazzy-desktop-full -y
 
-# Configurar entorno
+# Configure environment
 echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 source ~/.bashrc
-# Agregar repositorio
+# Add repository
 sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
 
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
 
-# Instalar
+# Install
 sudo apt update
 sudo apt install ros-jazzy-desktop-full -y
 
-# Configurar entorno
+# Configure environment
 echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 
-## 🪟 Paso 4: Instalar ROS 2 Jazzy
+## 🪟 Step 4: Install ROS 2 Jazzy
 
-# Agregar repositorio
+# Add repository
 sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
 
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
 
-# Instalar
+# Install
 sudo apt update
 sudo apt install ros-jazzy-desktop-full -y
 
-# Configurar entorno
+# Configure environment
 echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 
 
-## 🪟 Paso 5: Instalar VRX
+## 🪟 Step 5: Install VRX
 
-# Crear workspace
+# Create workspace
 mkdir -p ~/vrx_ws/src
 cd ~/vrx_ws/src
 git clone https://github.com/osrf/vrx.git
 cd vrx
 git checkout main
 
-# Instalar dependencias
+# Install dependencies
 cd ~/vrx_ws
 sudo apt install python3-rosdep python3-colcon-common-extensions -y
 sudo rosdep init
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y
 
-# Compilar
+# Compile
 colcon build --merge-install
 
-# Configurar entorno
+# Configure environment
 echo "source ~/vrx_ws/install/setup.bash" >> ~/.bashrc
 source ~/.bashrc
 
-##  Verificación Final
+## Final Verification
 
 
-# Ver ROS 2
+# See ROS 2
 ros2 -h
 
-# Ver Gazebo
+# See Gazebo
 gz sim --help
 
-# Ver VRX
+# See VRX
 ros2 pkg list | grep vrx
-
