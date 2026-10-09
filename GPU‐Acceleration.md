@@ -89,7 +89,7 @@ cp ~/.bashrc ~/.bashrc.backup
 
 bash
 
-# Remove LIBGL_ALWAYS_SOFTWARE (forced software rendering)
+### Remove LIBGL_ALWAYS_SOFTWARE (forced software rendering)
 
 sed -i '/LIBGL_ALWAYS_SOFTWARE/d' ~/.bashrc
 
