@@ -1,100 +1,69 @@
-# 🎯 Controlador A→B - Ubuntu Nativo
+# 🎯 A→B Controller - Native Ubuntu
 
-**Versión actualizada del controlador de navegación autónoma, migrado de WSL2 a Ubuntu nativo.**
+**Updated version of the autonomous navigation controller, migrated from WSL2 to native Ubuntu.**
 
-> 📖 **Nota:** Esta es la versión moderna del controlador. La versión antigua basada en WSL2 está en [🧭 Navegación Autónoma](Navegación-Autónoma).
+> 📖 **Note:** This is the modern version of the controller. The older WSL2-based version is located at [🧭 Autonomous Navigation](Navegación-Autónoma).
 
 ---
 
-## 📋 Diferencias vs versión WSL2
+## 📋 Differences vs. WSL2 version
 
-| Aspecto | Versión WSL2 | Esta versión (Ubuntu Nativo) |
+| Aspect | WSL2 Version | This Version (Native Ubuntu) |
 |---------|--------------|------------------------------|
-| Entorno | WSL2 con `.wslconfig` | Ubuntu 24.04 nativo |
-| Mundo | `waypoint_race.sdf` personalizado | `sydney_regatta.sdf` oficial VRX |
-| Puntos A/B | Boyas físicas en el mundo | Coordenadas en el script (`PUNTO_B`) |
-| Control | Solo posición | **Heading real (cuaterniones)** |
+| Environment | WSL2 with `.wslconfig` | Native Ubuntu 24.04 |
+| World | Custom `waypoint_race.sdf` | Official VRX `sydney_regatta.sdf` |
+| A/B Points | Physical buoys in the world | Coordinates in the script (`PUNTO_B`) |
+| Control | Position only | **True heading (quaternions)** |
 | Parser | `gz model -m wamv -p` | `gz topic -e dynamic_pose/info` |
-| Frecuencia | ~2 Hz | **~20 Hz** |
-| Rutas validadas | 1 | **2** |
+| Frequency | ~2 Hz | **~20 Hz** |
+| Validated routes | 1 | **2** |
 
 ---
 
-## 🎯 Descripción
+## 🎯 Description
 
-Controlador proporcional que lleva el WAM-V desde su posición actual (punto A) hasta un punto destino (punto B) especificado, sin intervención manual.
+A proportional controller that navigates the WAM-V from its current position (point A) to a specified destination point (point B) without manual intervention. **Features:**
+- Reads the WAM-V pose from Gazebo (`/world/sydney_regatta/dynamic_pose/info`)
+- Calculates distance and **heading** (using quaternions)
+- Publishes commands to the thrusters with heading correction
+- Stops automatically upon arrival (< 3m from destination)
 
-**Características:**
-- Lee la pose del WAM-V desde Gazebo (`/world/sydney_regatta/dynamic_pose/info`)
-- Calcula distancia y **rumbo** (con cuaterniones)
-- Publica comandos a los thrusters con corrección de rumbo
-- Se detiene automáticamente al llegar (< 3m del destino)
-
-**Ubicación:** `~/vrx_ws/src/vrx/scripts/controlador_ab.py`
+**Location:** `~/vrx_ws/src/vrx/scripts/controlador_ab.py`
 
 
 
-## 🚀 Cómo lanzarlo
+## 🚀 How to launch it
 
 ### Terminal 1: Gazebo + VRX
 
 cd ~/vrx_ws
 source install/setup.bash
-ros2 launch vrx_gz competition.launch.py world:=sydney_regatta
+ros2 launch vrx_gz competition.launch.py ​​world:=sydney_regatta
 
 
 
-### Terminal 2: Visualizador v6 (opcional)
+### Terminal 2: Visualizer v6 (optional)
 
 source ~/vrx_ws/install/setup.bash
 python3 ~/vrx_ws/src/vrx/scripts/visualizar_trayectoria_v6.py
 
-### Terminal 3: RViz2 (opcional)
+### Terminal 3: RViz2 (optional)
 
 source ~/vrx_ws/install/setup.bash
 rviz2
 
-### Terminal 4: Controlador A→B
+### Terminal 4: A→B Controller
 
 source ~/vrx_ws/install/setup.bash
-python3 ~/vrx_ws/src/vrx/scripts/controlador_ab.py
-
-
-<html xmlns:v="urn:schemas-microsoft-com:vml"
-xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:x="urn:schemas-microsoft-com:office:excel"
-xmlns="http://www.w3.org/TR/REC-html40">
-
-<head>
-
-<meta name=ProgId content=Excel.Sheet>
-<meta name=Generator content="Microsoft Excel 15">
-<link id=Main-File rel=Main-File
-href="file:///C:/Users/migue/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
-<link rel=File-List
-href="file:///C:/Users/migue/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
-
-</head>
-
-<body link="#467886" vlink="#96607D">
-
-
-Parámetro | Descripción | Valor por   defecto
+python3 ~/vrx_ws/src/vrx/scripts/controlador_ab.py Parameter | Description | Default value
 -- | -- | --
-PUNTO_B | Coordenadas destino   (x, y) | (-500.0, 200.0)
-DISTANCIA_LLEGADA | Umbral para   considerar "llegado" | 3.0   m
-POTENCIA_MAX | Potencia máxima de   thrusters | 400
-GANANCIA_ANGULO | Kp para corrección de   rumbo | 1.5
-DISTANCIA_FRENADO | Distancia donde   empieza a frenar | 10.0 m
-</body>
-</html>
+PUNTO_B | Destination coordinates (x, y) | (-500.0, 200.0)
+DISTANCIA_LLEGADA | Threshold to consider "arrived" | 3.0 m
+POTENCIA_MAX | Maximum thruster power | 400
+GANANCIA_ANGULO | Kp for heading correction | 1.5
+DISTANCIA_FRENADO | Distance where braking begins | 10.0 m
 
-
-## Cambiar el destino:
+## Change the destination:
 sed -i 's/PUNTO_B = (-500.0, 200.0)/PUNTO_B = (-480.0, 150.0)/' \
 
-  ~/vrx_ws/src/vrx/scripts/controlador_ab.py
-
-
-
-
+~/vrx_ws/src/vrx/scripts/controlador_ab.py
