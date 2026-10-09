@@ -64,7 +64,7 @@ This project is licensed under the MIT License - see the [LICENSE](https://licen
 
 📞 Contact
 Miguel V. Monroy
-📧 miguel.v.monroy@gmail.com
+📧 miguelvmonroy@gmail.com
 🔗 [GitHub](https://github.com/miguelvmonroy)
 
 ⭐ If you like this project, don't forget to star it on GitHub!
