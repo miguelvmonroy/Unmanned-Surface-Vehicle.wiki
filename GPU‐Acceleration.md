@@ -78,42 +78,57 @@ nvidia-smi
 
 
 ## ⚙️ Step 3: Configure ~/.bashrc
+
 ## 3.1 Backup
+
 bash
+
 cp ~/.bashrc ~/.bashrc.backup
 
 ## 3.2 Remove old configuration
+
 bash
+
 # Remove LIBGL_ALWAYS_SOFTWARE (forced software rendering)
+
 sed -i '/LIBGL_ALWAYS_SOFTWARE/d' ~/.bashrc
 
 # Remove ROS setup duplicates
+
 sed -i '/source \/opt\/ros\/jazzy\/setup.bash/d' ~/.bashrc
+
 sed -i '/source ~\/vrx_ws\/install\/setup.bash/d' ~/.bashrc
 
 ## 3.3 Add GPU configuration
 
 bash
+
 cat >> ~/.bashrc << 'EOF'
 
-============================================
+
 NVIDIA GPU for WSL2 (D3D12)
-============================================
+
 export GALLIUM_DRIVER=d3d12
+
 export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+
 export LIBGL_ALWAYS_SOFTWARE=0
+
 export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
 
-============================================
+
 ROS 2 Jazzy + VRX
-============================================
+
 source /opt/ros/jazzy/setup.bash
+
 source ~/vrx_ws/install/setup.bash
+
 EOF
 
 ## 3.4 Apply changes
 
 bash
+
 source ~/.bashrc
 
 ## ✅ Step 4: Verify the GPU
