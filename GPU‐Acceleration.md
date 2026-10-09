@@ -1,108 +1,103 @@
-# 🚀 Aceleración por GPU en WSL2 para Gazebo y RViz2
+# 🚀 GPU Acceleration in WSL2 for Gazebo and RViz2
 
-## 📋 Introducción
+## 📋 Introduction
 
-Esta guía explica cómo habilitar la **aceleración por GPU** en WSL2 para Gazebo Harmonic y RViz2, migrando de renderizado por software (`llvmpipe`) a aceleración por hardware D3D12 con una GPU NVIDIA.
+This guide explains how to enable **GPU acceleration** in WSL2 for Gazebo Harmonic and RViz2, migrating from software rendering (`llvmpipe`) to D3D12 hardware acceleration using an NVIDIA GPU.
 
-**Objetivo:** Mejorar los FPS en la simulación marina de ~10 FPS a ~60+ FPS.
+**Goal:** Improve marine simulation FPS from ~10 FPS to ~60+ FPS.
 
-**Requisitos:**
-- Windows 11 (22H2 o superior)
-- WSL2 con Ubuntu 24.04
-- GPU NVIDIA (RTX 3050 o superior)
-- Driver NVIDIA 570+ en Windows
+**Requirements:**
+- Windows 11 (22H2 or higher)
+- WSL2 with Ubuntu 24.04
+- NVIDIA GPU (RTX 3050 or higher)
+- NVIDIA Driver 570+ on Windows
 
 ---
 
-## 🔍 Paso 1: Verificar el estado actual de la GPU
+## 🔍 Step 1: Check current GPU status
 
-### 1.1 Verificar `/dev/dxg` (WSL GPU device)
+### 1.1 Check `/dev/dxg` (WSL GPU device)
 
 bash
 ls -la /dev/dxg
 
 
-###Salida esperada:
+### Expected output:
 crw-rw-rw- 1 root root 10, 258 ... /dev/dxg
 
 
-✅ Si existe → WSL tiene acceso a la GPU.
+✅ If it exists → WSL has access to the GPU.
 
 
-## 1.2 Verificar el renderizador actual
+## 1.2 Check the current renderer
 sudo apt install mesa-utils pciutils -y
 glxinfo -B
 
-Salida esperada (con GPU deshabilitada):
+Expected output (with GPU disabled):
 
 OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
 Accelerated: no
 
-❌ Si dice llvmpipe → Renderizado por software (CPU).
+❌ If it says llvmpipe → Software rendering (CPU).
 
-## 1.3 Verificar la GPU con nvidia-smi
+## 1.3 Check the GPU with nvidia-smi
 
 bash
 nvidia-smi
 
-Salida esperada:
+Expected output:
 
-NVIDIA GeForce RTX 3050 ...   On       
-46C  P0  XXW / 75W  - XX MiB / 4096MiB 
+NVIDIA GeForce RTX 3050 ...   On
+46C  P0  XXW / 75W  - XX MiB / 4096MiB
 
-✅ Si funciona → El driver NVIDIA está expuesto a WSL.
-
-
-## 1.4 Verificar librerías D3D12
+✅ If it works → The NVIDIA driver is exposed to WSL. ## 1.4 Verify D3D12 libraries
 
 bash
 ls -la /usr/lib/wsl/lib/libd3d12*
 
-Salida esperada:
+Expected output:
 
 -r-xr-xr-x ... libd3d12.so
 -r-xr-xr-x ... libd3d12core.so
 
-✅ Si existen → Las librerías están presentes.
+✅ If they exist → The libraries are present.
 
-## 🎮 Paso 2: Instalar/Actualizar Driver NVIDIA en Windows
-⚠️ IMPORTANTE: El driver se instala en Windows, no en Ubuntu.
+## 🎮 Step 2: Install/Update NVIDIA Driver on Windows
+⚠️ IMPORTANT: The driver is installed on Windows, not on Ubuntu. Download the latest driver from: https://www.nvidia.com/Download/index.aspx
 
-Descarga el driver más reciente desde: https://www.nvidia.com/Download/index.aspx
+Minimum version: 570 or higher
 
-Versión mínima: 570 o superior
+Install the driver on Windows
 
-Instala el driver en Windows
+Restart Windows
 
-Reinicia Windows
-
-Verificar después del reinicio:
+Verify after restarting:
 
 bash
 nvidia-smi
 
 
-## ⚙️ Paso 3: Configurar ~/.bashrc
+## ⚙️ Step 3: Configure ~/.bashrc
 ## 3.1 Backup
 bash
 cp ~/.bashrc ~/.bashrc.backup
 
-## 3.2 Eliminar configuración antigua
+## 3.2 Remove old configuration
 bash
-# Eliminar LIBGL_ALWAYS_SOFTWARE (forzaba renderizado por software)
+# Remove LIBGL_ALWAYS_SOFTWARE (forced software rendering)
 sed -i '/LIBGL_ALWAYS_SOFTWARE/d' ~/.bashrc
 
-# Eliminar duplicados de ROS setup
+# Remove ROS setup duplicates
 sed -i '/source \/opt\/ros\/jazzy\/setup.bash/d' ~/.bashrc
 sed -i '/source ~\/vrx_ws\/install\/setup.bash/d' ~/.bashrc
 
-## 3.3 Agregar configuración de GPU
+## 3.3 Add GPU configuration
 
 bash
 cat >> ~/.bashrc << 'EOF'
 
 # ============================================
-# GPU NVIDIA para WSL2 (D3D12)
+# NVIDIA GPU for WSL2 (D3D12)
 # ============================================
 export GALLIUM_DRIVER=d3d12
 export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
@@ -116,107 +111,88 @@ source /opt/ros/jazzy/setup.bash
 source ~/vrx_ws/install/setup.bash
 EOF
 
-## 3.4 Aplicar cambios
+## 3.4 Apply changes
 
 bash
 source ~/.bashrc
 
-## ✅ Paso 4: Verificar la GPU
-## 4.1 Ver variables de entorno
+## ✅ Step 4: Verify the GPU
+## 4.1 View environment variables
 
 bash
 echo "GALLIUM_DRIVER=$GALLIUM_DRIVER"
 echo "MESA_D3D12_DEFAULT_ADAPTER_NAME=$MESA_D3D12_DEFAULT_ADAPTER_NAME"
 echo "LIBGL_ALWAYS_SOFTWARE=$LIBGL_ALWAYS_SOFTWARE"
 
-Salida esperada en Terminal:
+Expected Terminal output:
 
 
 GALLIUM_DRIVER=d3d12
 MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
 LIBGL_ALWAYS_SOFTWARE=0
 
-## 4.2 Verificar el renderizador
+## 4.2 Verify the renderer
 bash
 glxinfo -B | grep -E "renderer|Accelerated|Device"
 
-Salida esperada:
+Expected output:
 
 Device: D3D12 (NVIDIA GeForce RTX 3050 Laptop GPU)
 Accelerated: yes
 OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 3050 Laptop GPU)
-✅ Si dice D3D12 (NVIDIA...) → ¡GPU habilitada!
+✅ If it says D3D12 (NVIDIA...) → GPU enabled!
 
-## 🎮 Paso 5: Probar Gazebo con GPU
-## 5.1 Cerrar cualquier simulación
+## 🎮 Step 5: Test Gazebo with GPU
+## 5.1 Close any running simulations
 
 bash
 pkill -f "gz sim"
 pkill -f "ros2"
 
 
-## 5.2 Probar Gazebo puro
+## 5.2 Test standalone Gazebo
 
 bash
 gz sim shapes.sdf
 
 
-Observa:
+Observe:
 
-✅ Abre más rápido
-✅ FPS altos (esquina inferior derecha)
-✅ Renderizado suave
+✅ Opens faster
+✅ High FPS (bottom right corner)
+✅ Smooth rendering
 
-## 5.3 Verificar uso de GPU en tiempo real
-En otra terminal:
+## 5.3 Verify real-time GPU usage
+In another terminal:
 
 bash
 watch -n 1 nvidia-smi
 
-Salida esperada:
+Expected output:
 
-|  0  NVIDIA GeForce RTX 3050 ...   |  XX%  |
-| Processes:                        |       |
-|  0   XXXX  G   /ruby              |  ← gz sim
-
-
-✅ Si GPU-Util > 0% y gz sim aparece → ¡GPU en uso!
+| 0  NVIDIA GeForce RTX 3050 ...   | XX%  |
+| Processes:                        | |
+| 0   XXXX  G   /ruby              | ← gz sim
 
 
+✅ If GPU-Util > 0% and gz sim appears → GPU is in use! ## 🚤 Step 6: Test VRX with GPU
+## 6.1 Launch VRX simulation
 
-## 🚤 Paso 6: Probar VRX con GPU
-## 6.1 Lanzar simulación VRX
-
-bash
+Bash
 cd ~/vrx_ws
 source install/setup.bash
-ros2 launch vrx_gz competition.launch.py \
-  world:=waypoint_race \
-  config_file:=$HOME/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml \
-  sim_mode:=sim
+ros2 launch vrx_gz competition.launch.py ​​\ 
+world:=waypoint_race \ 
+config_file:=$HOME/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml \ 
+sim_mode:=sim
 
-## 6.2 Monitorear GPU
+## 6.2 Monitor GPU
 
-bash
+Bash
 watch -n 1 nvidia-smi
 
-Salida esperada:
+Expected output:
 
 text
 GPU-Util: 30-60%
-Memory-Usage: 300-800 MiB
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Memory Usage: 300-800 MiB
