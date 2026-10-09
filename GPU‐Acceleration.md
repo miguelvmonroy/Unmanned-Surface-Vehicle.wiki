@@ -104,9 +104,9 @@ export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
 export LIBGL_ALWAYS_SOFTWARE=0
 export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
 
-# ============================================
-# ROS 2 Jazzy + VRX
-# ============================================
+============================================
+ROS 2 Jazzy + VRX
+============================================
 source /opt/ros/jazzy/setup.bash
 source ~/vrx_ws/install/setup.bash
 EOF
