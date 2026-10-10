@@ -1,7 +1,6 @@
-## 🎯 Objective
+# 🎯 Objective
 
-Visualize the trajectory of the **WAM-V** (autonomous boat) in real-time in RViz2,
-with a latency of **less than 20 ms**.
+Visualize the trajectory of the **WAM-V** (autonomous boat) in real-time in RViz2, with a latency of **less than 20 ms**.
 
 **Result achieved:** ✅ Meets the target with a **2x margin** (95 Hz, ~10 ms)
 
@@ -9,109 +8,81 @@ with a latency of **less than 20 ms**.
 
 ## 🖥️ Hardware
 
-| Component | Specification |
-|-----------|---------------|
-| Laptop | ASUS TUF Gaming F15 (FX506HC) |
-| CPU | Intel Core i5-11400H |
-| RAM | 32 GB |
-| GPU | NVIDIA GeForce RTX 3050 Mobile | ## 📦 Disc distribution
+| Component | Specification                     |
+| --------- | --------------------------------- |
+| Laptop    | ASUS TUF Gaming F15 (FX506HC)     |
+| CPU       | Intel Core i5-11400H              |
+| RAM       | 32 GB                             |
+| GPU       | NVIDIA GeForce RTX 3050 Mobile    |
 
-### 1 Partition
+---
 
-nvme0n1 (512 GB) — Windows 11
+## 📦 Disk Distribution
 
-├─ p1 (272 MB) EFI Windows
+### 1st Partition
 
-├─ p2 (16 MB) MSR
+`nvme0n1` (512 GB) — Windows 11
 
-├─ p3 (510 GB) Windows C: (BitLocker)
+- `p1` (272 MB) — EFI Windows
+- `p2` (16 MB) — MSR
+- `p3` (510 GB) — Windows C: (BitLocker)
+- `p4` (1.2 GB) — Recovery
+- `p5` (272 MB) — Recovery
 
-├─ p4 (1.2 GB) Recovery
+### 2nd Partition
 
-└─ p5 (272 MB) Recovery
+`nvme1n1` (1 TB) — Ubuntu + Backup
 
-###2 Partition
+- `p1` (512 MB) — EFI Ubuntu → `/boot/efi`
+- `p2` (650 GB) — ext4 Xubuntu → `/`
+- `p3` (280 GB) — NTFS Backup → `/mnt/backup`
 
-nvme1n1 (1 TB) — Ubuntu + Backup
+---
 
-├─ p1 (512 MB) EFI Ubuntu → /boot/efi
-
-├─ p2 (650 GB) ext4 Xubuntu → /
-
-└─ p3 (280 GB) NTFS Backup → /mnt/backup
-
-
-
-## 🚀 Software installation
+## 🚀 Software Installation
 
 ### ROS 2 Jazzy
 
-Terminal
-
+```bash
 sudo apt install -y ros-jazzy-desktop ros-dev-tools
-
 echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
-
+```
 
 ### Gazebo Harmonic 8.15
 
+```bash
 sudo curl https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
-
 echo "deb [signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/gazebo-stable.list
-
 sudo apt update && sudo apt install -y gz-harmonic
-
+```
 
 ### VRX (compiled from source)
 
+```bash
 mkdir -p ~/vrx_ws/src && cd ~/vrx_ws/src
-
 git clone https://github.com/osrf/vrx.git -b jazzy
-
 cd ~/vrx_ws && rosdep install --from-paths src --ignore-src -r -y
-
 colcon build --merge-install --symlink-install
-
 echo "source ~/vrx_ws/install/setup.bash" >> ~/.bashrc
+```
 
+---
 
-###
+## 📈 Final Figures
 
+| Metric          | WSL2 (before) | Native Ubuntu (now) | Target   |
+| --------------- | ------------- | ------------------- | -------- |
+| Pose frequency  | 5 Hz          | 95 Hz               | ≥ 50 Hz  |
+| Latency         | ~430 ms       | ~10 ms              | ≤ 20 ms  |
+| Status          | ❌            | ✅ 2x margin        | —        |
 
+---
 
-<!DOCTYPE html>
+## 🐛 Resolved Issues
 
-<html>
-<head>
-</head>
-
-<body>
-
-Final figures | | |
--- | -- | -- | --
-Metric | WSL2 (before) | Native Ubuntu (now) | Target
-Pose frequency | 5 Hz | 95 Hz | ≥50 Hz
-Latency | ~430 ms | ~10 ms | ≤20 ms
-Status | ❌ | ✅ 2x margin | —
-
-
-</body>
-
-</html>
-
-
-
-###  🐛 Resolved issues
-
-
-1.- WSL2 with high latency → Migrate to native Ubuntu
-
-2.- Xubuntu installer crashes → Use debootstrap (CLI)
-
-3.- BitLocker blocks access → Suspend BitLocker first
-
-4.- Empty fstab caused read-only mode → Write using UUIDs
-
-5.- /wamv/pose returns sensor data, not world pose → Use /world/sydney_regatta/dynamic_pose/info
-
-6.- RViz2 discards the Marker → frame_id = "wamv/wamv/base_link"
+1. WSL2 with high latency → Migrate to native Ubuntu
+2. Xubuntu installer crashes → Use `debootstrap` (CLI)
+3. BitLocker blocks access → Suspend BitLocker first
+4. Empty `fstab` caused read-only mode → Write using UUIDs
+5. `/wamv/pose` returns sensor data, not world pose → Use `/world/sydney_regatta/dynamic_pose/info`
+6. RViz2 discards the Marker → `frame_id = "wamv/wamv/base_link"`
