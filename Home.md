@@ -44,27 +44,30 @@ Contributions are welcome. Please check the [Contributions](Contributions) guide
 
 *Last update: September 2026*
 
+---
 
+## 🤝 Contributions
 
-🤝 Contributions
 Contributions are welcome. Please follow these steps:
 
-Fork the project
-
-Create your feature branch (git checkout -b feature/AmazingFeature)
-Commit your changes (git commit -m 'Add some AmazingFeature')
-Push to the branch (git push origin feature/AmazingFeature)
-Open a Pull Request
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 Check the [Contribution Guide](https://github.com/miguelvmonroy/lancha-autonoma/wiki/Contribuciones) for more details.
 
-📄 License
+## 📄 License
+
 This project is licensed under the MIT License - see the [LICENSE](https://license/) file for details.
 
+## 📞 Contact
 
-📞 Contact
-Miguel V. Monroy
-📧 miguelvmonroy@gmail.com
-🔗 [GitHub](https://github.com/miguelvmonroy)
+- **Miguel V. Monroy**
+- 📧 miguelvmonroy@gmail.com
+- 🔗 [GitHub](https://github.com/miguelvmonroy)
+
+---
 
 ⭐ If you like this project, don't forget to star it on GitHub!
