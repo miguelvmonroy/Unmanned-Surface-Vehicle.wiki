@@ -114,6 +114,7 @@ Consulta la [Guía de Contribución](https://github.com/miguelvmonroy/lancha-aut
 ---
 
 ⭐ **EN:** If you like this project, don't forget to star it on GitHub!
+
 ⭐ **ES:** Si te gusta este proyecto, ¡no olvides darle una estrella en GitHub!
 
 ---
