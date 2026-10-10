@@ -1,68 +1,110 @@
-# 🚤 Autonomous Boat - Autonomous Navigation Project
+# 🚤 Autonomous Boat — Autonomous Navigation Project
 
-Welcome to the **Autonomous Boat** (USV - Unmanned Surface Vehicle) project wiki.
+> **ES:** Bienvenido a la wiki del proyecto **Lancha Autónoma** (USV — Unmanned Surface Vehicle).
+> **EN:** Welcome to the **Autonomous Boat** (USV — Unmanned Surface Vehicle) project wiki.
 
-## 🎯 Project Objectives
+---
 
+## 🎯 Project Objectives / Objetivos del Proyecto
+
+**EN**
 1. Develop an autonomous boat for navigation in aquatic environments
 2. Implement control and autonomous navigation systems
 3. Validate algorithms via VRX simulation
 4. Deploy to real hardware for field testing
 
-## 🛠️ Key Technologies
-
-| Technology | Version | Purpose |
-|------------|---------|-----------|
-| ROS 2 | Jazzy | Robotics framework |
-| Gazebo | Harmonic | 3D simulator |
-| VRX | Latest | USV simulator |
-| Python | 3.12 | Control scripts |
-| C++ | 17 | ROS 2 nodes |
-
-## 📊 Project Status
-
-| Module | Status | Progress |
-|--------|--------|----------|
-| VRX Simulation | ✅ | 100% |
-| Manual Control | ✅ | 100% |
-| Sensor Monitoring | ✅ | 100% |
-| Autonomous Navigation | 🔄 | 40% |
-| Hardware Testing | ⏳ | 0% |
-
-## 📚 Quick Navigation
-
-- [🔧 Installation Guide](Installation)
-- [🚤 VRX Simulation](VRX-Simulation)
-- [🌊 Sea Profiles](Sea-Profiles)
-- [📊 Sensors and Topics](Sensors-and-Topics)
-
-## 🤝 Contributions
-
-Contributions are welcome. Please check the [Contributions](Contributions) guide.
+**ES**
+1. Desarrollar una lancha autónoma para navegación en entornos acuáticos
+2. Implementar sistemas de control y navegación autónoma
+3. Validar los algoritmos mediante simulación VRX
+4. Desplegar en hardware real para pruebas de campo
 
 ---
 
-*Last update: September 2026*
+## 🛠️ Key Technologies / Tecnologías Clave
+
+| Technology / Tecnología | Version / Versión | Purpose / Propósito |
+|--------------------------|-------------------|----------------------|
+| ROS 2 | Jazzy | Robotics framework / Framework de robótica |
+| Gazebo | Harmonic | 3D simulator / Simulador 3D |
+| VRX | Latest / Última | USV simulator / Simulador USV |
+| Python | 3.12 | Control scripts / Scripts de control |
+| C++ | 17 | ROS 2 nodes / Nodos ROS 2 |
 
 ---
 
-## 🤝 Contributions
+## 📊 Project Status / Estado del Proyecto
 
-Contributions are welcome. Please follow these steps:
+| Module / Módulo | Status / Estado | Progress / Progreso |
+|------------------|------------------|----------------------|
+| VRX Simulation / Simulación VRX | ✅ | 100% |
+| Manual Control / Control Manual | ✅ | 100% |
+| Sensor Monitoring / Monitoreo de Sensores | ✅ | 100% |
+| Autonomous Navigation / Navegación Autónoma | 🔄 | 40% |
+| Hardware Testing / Pruebas de Hardware | ⏳ | 0% |
+
+---
+
+## 📚 Quick Navigation / Navegación Rápida
+
+- [🔧 Installation Guide / Guía de Instalación](Installation)
+- [🚤 VRX Simulation / Simulación VRX](VRX-Simulation)
+- [🌊 Sea Profiles / Perfiles de Mar](Sea-Profiles)
+- [📊 Sensors and Topics / Sensores y Tópicos](Sensors-and-Topics)
+
+---
+
+## 🤝 Contributions / Contribuciones
+
+**EN:** Contributions are welcome. Please follow these steps:
 
 1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
+2. Create your feature branch:
+   ```bash
+   git checkout -b feature/AmazingFeature
+   ```
+3. Commit your changes:
+   ```bash
+   git commit -m 'Add some AmazingFeature'
+   ```
+4. Push to the branch:
+   ```bash
+   git push origin feature/AmazingFeature
+   ```
 5. Open a Pull Request
 
 Check the [Contribution Guide](https://github.com/miguelvmonroy/lancha-autonoma/wiki/Contribuciones) for more details.
 
-## 📄 License
+**ES:** Las contribuciones son bienvenidas. Sigue estos pasos:
 
-This project is licensed under the MIT License - see the [LICENSE](https://license/) file for details.
+1. Haz un fork del proyecto
+2. Crea tu rama de funcionalidad:
+   ```bash
+   git checkout -b feature/AmazingFeature
+   ```
+3. Haz commit de tus cambios:
+   ```bash
+   git commit -m 'Add some AmazingFeature'
+   ```
+4. Sube los cambios a la rama:
+   ```bash
+   git push origin feature/AmazingFeature
+   ```
+5. Abre un Pull Request
 
-## 📞 Contact
+Consulta la [Guía de Contribución](https://github.com/miguelvmonroy/lancha-autonoma/wiki/Contribuciones) para más detalles.
+
+---
+
+## 📄 License / Licencia
+
+**EN:** This project is licensed under the MIT License — see the [LICENSE](https://license/) file for details.
+
+**ES:** Este proyecto está bajo la Licencia MIT — consulta el archivo [LICENSE](https://license/) para más detalles.
+
+---
+
+## 📞 Contact / Contacto
 
 - **Miguel V. Monroy**
 - 📧 miguelvmonroy@gmail.com
@@ -70,4 +112,9 @@ This project is licensed under the MIT License - see the [LICENSE](https://licen
 
 ---
 
-⭐ If you like this project, don't forget to star it on GitHub!
+⭐ **EN:** If you like this project, don't forget to star it on GitHub!
+⭐ **ES:** Si te gusta este proyecto, ¡no olvides darle una estrella en GitHub!
+
+---
+
+*Last update / Última actualización: September 2026 / Septiembre 2026*
