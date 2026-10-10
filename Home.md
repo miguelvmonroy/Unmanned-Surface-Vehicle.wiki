@@ -1,4 +1,4 @@
-# 🚤 Autonomous Boat — Autonomous Navigation Project
+# Autonomous Boat — Autonomous Navigation Project
 
 > **ES:** Bienvenido a la wiki del proyecto **Lancha Autónoma** (USV — Unmanned Surface Vehicle).
 
