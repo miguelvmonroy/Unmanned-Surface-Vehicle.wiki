@@ -7,6 +7,7 @@ This guide explains how to enable **GPU acceleration** in WSL2 for Gazebo Harmon
 **Goal:** Improve marine simulation FPS from ~10 FPS to ~60+ FPS.
 
 **Requirements:**
+
 - Windows 11 (22H2 or higher)
 - WSL2 with Ubuntu 24.04
 - NVIDIA GPU (RTX 3050 or higher)
@@ -18,196 +19,215 @@ This guide explains how to enable **GPU acceleration** in WSL2 for Gazebo Harmon
 
 ### 1.1 Check `/dev/dxg` (WSL GPU device)
 
-bash
+```bash
 ls -la /dev/dxg
-
+```
 
 ### Expected output:
-crw-rw-rw- 1 root root 10, 258 ... /dev/dxg
 
+```
+crw-rw-rw- 1 root root 10, 258 ... /dev/dxg
+```
 
 ✅ If it exists → WSL has access to the GPU.
 
+### 1.2 Check the current renderer
 
-## 1.2 Check the current renderer
+```bash
 sudo apt install mesa-utils pciutils -y
 glxinfo -B
+```
 
 Expected output (with GPU disabled):
 
+```
 OpenGL renderer string: llvmpipe (LLVM 20.1.2, 256 bits)
 Accelerated: no
+```
 
 ❌ If it says llvmpipe → Software rendering (CPU).
 
-## 1.3 Check the GPU with nvidia-smi
+### 1.3 Check the GPU with nvidia-smi
 
-bash
+```bash
 nvidia-smi
+```
 
 Expected output:
 
+```
 NVIDIA GeForce RTX 3050 ...   On
 46C  P0  XXW / 75W  - XX MiB / 4096MiB
+```
 
-✅ If it works → The NVIDIA driver is exposed to WSL. ## 1.4 Verify D3D12 libraries
+✅ If it works → The NVIDIA driver is exposed to WSL.
 
-bash
+### 1.4 Verify D3D12 libraries
+
+```bash
 ls -la /usr/lib/wsl/lib/libd3d12*
+```
 
 Expected output:
 
+```
 -r-xr-xr-x ... libd3d12.so
 -r-xr-xr-x ... libd3d12core.so
+```
 
 ✅ If they exist → The libraries are present.
 
 ## 🎮 Step 2: Install/Update NVIDIA Driver on Windows
-⚠️ IMPORTANT: The driver is installed on Windows, not on Ubuntu. Download the latest driver from: https://www.nvidia.com/Download/index.aspx
 
-Minimum version: 570 or higher
+⚠️ **IMPORTANT:** The driver is installed on Windows, not on Ubuntu. Download the latest driver from: https://www.nvidia.com/Download/index.aspx
 
-Install the driver on Windows
+- Minimum version: 570 or higher
+- Install the driver on Windows
+- Restart Windows
+- Verify after restarting:
 
-Restart Windows
-
-Verify after restarting:
-
-bash
+```bash
 nvidia-smi
+```
 
+## ⚙️ Step 3: Configure `~/.bashrc`
 
-## ⚙️ Step 3: Configure ~/.bashrc
+### 3.1 Backup
 
-## 3.1 Backup
-
-bash
-
+```bash
 cp ~/.bashrc ~/.bashrc.backup
+```
 
-## 3.2 Remove old configuration
+### 3.2 Remove old configuration
 
-bash
-
-### Remove LIBGL_ALWAYS_SOFTWARE (forced software rendering)
-
+```bash
+# Remove LIBGL_ALWAYS_SOFTWARE (forced software rendering)
 sed -i '/LIBGL_ALWAYS_SOFTWARE/d' ~/.bashrc
 
 # Remove ROS setup duplicates
-
 sed -i '/source \/opt\/ros\/jazzy\/setup.bash/d' ~/.bashrc
-
 sed -i '/source ~\/vrx_ws\/install\/setup.bash/d' ~/.bashrc
+```
 
-## 3.3 Add GPU configuration
+### 3.3 Add GPU configuration
 
-bash
-
+```bash
 cat >> ~/.bashrc << 'EOF'
 
-
-NVIDIA GPU for WSL2 (D3D12)
-
+# NVIDIA GPU for WSL2 (D3D12)
 export GALLIUM_DRIVER=d3d12
-
 export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
-
 export LIBGL_ALWAYS_SOFTWARE=0
-
 export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH
 
-
-ROS 2 Jazzy + VRX
-
+# ROS 2 Jazzy + VRX
 source /opt/ros/jazzy/setup.bash
-
 source ~/vrx_ws/install/setup.bash
 
 EOF
+```
 
-## 3.4 Apply changes
+### 3.4 Apply changes
 
-bash
-
+```bash
 source ~/.bashrc
+```
 
 ## ✅ Step 4: Verify the GPU
-## 4.1 View environment variables
 
-bash
+### 4.1 View environment variables
+
+```bash
 echo "GALLIUM_DRIVER=$GALLIUM_DRIVER"
 echo "MESA_D3D12_DEFAULT_ADAPTER_NAME=$MESA_D3D12_DEFAULT_ADAPTER_NAME"
 echo "LIBGL_ALWAYS_SOFTWARE=$LIBGL_ALWAYS_SOFTWARE"
+```
 
 Expected Terminal output:
 
-
+```
 GALLIUM_DRIVER=d3d12
 MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
 LIBGL_ALWAYS_SOFTWARE=0
+```
 
-## 4.2 Verify the renderer
-bash
+### 4.2 Verify the renderer
+
+```bash
 glxinfo -B | grep -E "renderer|Accelerated|Device"
+```
 
 Expected output:
 
+```
 Device: D3D12 (NVIDIA GeForce RTX 3050 Laptop GPU)
 Accelerated: yes
 OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 3050 Laptop GPU)
+```
+
 ✅ If it says D3D12 (NVIDIA...) → GPU enabled!
 
 ## 🎮 Step 5: Test Gazebo with GPU
-## 5.1 Close any running simulations
 
-bash
+### 5.1 Close any running simulations
+
+```bash
 pkill -f "gz sim"
 pkill -f "ros2"
+```
 
+### 5.2 Test standalone Gazebo
 
-## 5.2 Test standalone Gazebo
-
-bash
+```bash
 gz sim shapes.sdf
-
+```
 
 Observe:
 
-✅ Opens faster
-✅ High FPS (bottom right corner)
-✅ Smooth rendering
+- ✅ Opens faster
+- ✅ High FPS (bottom right corner)
+- ✅ Smooth rendering
 
-## 5.3 Verify real-time GPU usage
+### 5.3 Verify real-time GPU usage
+
 In another terminal:
 
-bash
+```bash
 watch -n 1 nvidia-smi
+```
 
 Expected output:
 
+```
 | 0  NVIDIA GeForce RTX 3050 ...   | XX%  |
 | Processes:                        | |
 | 0   XXXX  G   /ruby              | ← gz sim
+```
 
+✅ If GPU-Util > 0% and gz sim appears → GPU is in use!
 
-✅ If GPU-Util > 0% and gz sim appears → GPU is in use! ## 🚤 Step 6: Test VRX with GPU
-## 6.1 Launch VRX simulation
+## 🚤 Step 6: Test VRX with GPU
 
-Bash
+### 6.1 Launch VRX simulation
+
+```bash
 cd ~/vrx_ws
 source install/setup.bash
-ros2 launch vrx_gz competition.launch.py ​​\ 
-world:=waypoint_race \ 
-config_file:=$HOME/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml \ 
+ros2 launch vrx_gz competition.launch.py \
+world:=waypoint_race \
+config_file:=$HOME/vrx_ws/src/vrx/vrx_gz/config/waypoint_race_config.yaml \
 sim_mode:=sim
+```
 
-## 6.2 Monitor GPU
+### 6.2 Monitor GPU
 
-Bash
+```bash
 watch -n 1 nvidia-smi
+```
 
 Expected output:
 
-text
+```
 GPU-Util: 30-60%
 Memory Usage: 300-800 MiB
+```
