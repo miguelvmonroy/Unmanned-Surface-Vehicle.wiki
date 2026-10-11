@@ -82,3 +82,32 @@ CONTROL_HZ = 20.0
 
 # --- Carpeta del CSV ---
 CSV_DIR = os.path.expanduser('~/vrx_ws/logs')
+
+Descripción / Description
+
+<!DOCTYPE html>
+
+<html>
+<head>
+	
+	
+	<title></title>
+	
+</head>
+
+<body>
+
+Variable | Valor / Value | Descripción / Description
+-- | -- | --
+KP | 1 | Ganancia proporcional / Proportional gain
+X_START, Y_START | (-532.05, 162.03) | Posición inicial (A) / Initial position (A)
+X_GOAL, Y_GOAL | (-560.00, 150.00) | Posición objetivo (B) / Goal position (B)
+POTENCIA_MAX | 400 | Saturación de thrusters / Thruster saturation
+DISTANCIA_LLEGADA | 3.0 m | Umbral de "llegó" / "Arrived" threshold
+CONTROL_HZ | 20 Hz | Frecuencia de control / Control frequency
+  |   |  
+
+
+</body>
+
+</html>
