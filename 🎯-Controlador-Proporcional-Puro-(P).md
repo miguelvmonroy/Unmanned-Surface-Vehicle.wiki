@@ -94,4 +94,4 @@ POTENCIA_MAX | 400.0 | Saturación de thrusters / Thruster saturation
 DISTANCIA_LLEGADA | 3.0 m | Umbral de "llegó" / "Arrived" threshold
 CONTROL_HZ | 20 Hz | Frecuencia de control / Control frequency
 
-</div><hr>
+</div><hr><h2><span class=""></span></h2>
