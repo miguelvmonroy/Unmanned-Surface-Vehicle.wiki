@@ -84,6 +84,7 @@ CONTROL_HZ = 20.0
 CSV_DIR = os.path.expanduser('~/vrx_ws/logs')
 ```
 
+
 <h3><span class="">Descripción / Description</span></h3><div class="ds-scroll-area ds-scroll-area--show-on-focus-within ds-scroll-area--enabled _1210dd7 c03cafe9" style="--container-height: 323px;"><div class="ds-scroll-area__gutters" style="--container-height: 323px; position: sticky; top: 0px; left: 0px; right: 0px; width: 100%; height: 0px;"><div class="ds-scroll-area__horizontal-gutter" style="left: 0px; right: 0px; display: block; top: calc(var(--container-height) - 14px); height: 8px;"></div><div class="ds-scroll-area__vertical-gutter" style="right: 3px; top: 3px; bottom: calc(0px - var(--container-height) + 3px); width: 8px;"></div></div>
 Variable | Valor / Value | Descripción / Description
 -- | -- | --
@@ -94,4 +95,4 @@ POTENCIA_MAX | 400.0 | Saturación de thrusters / Thruster saturation
 DISTANCIA_LLEGADA | 3.0 m | Umbral de "llegó" / "Arrived" threshold
 CONTROL_HZ | 20 Hz | Frecuencia de control / Control frequency
 
-</div><hr><h2><span class=""></span></h2>
+</div>
