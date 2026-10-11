@@ -1,113 +1,12 @@
-# 🎯 Controlador Proporcional Puro (P) — README 1
+<h1><span class="">🎯 Controlador Proporcional Puro (P) — README 1</span></h1><blockquote><p class="ds-markdown-paragraph"><strong><span class="">ES:</span></strong><span class=""> Implementación y análisis experimental del controlador proporcional puro </span><code>u = Kp · e</code><span class=""> aplicado al WAM-V en el simulador VRX (Sydney Regatta).</span></p><p class="ds-markdown-paragraph"><strong><span class="">EN:</span></strong><span class=""> Implementation and experimental analysis of the pure proportional controller </span><code>u = Kp · e</code><span class=""> applied to the WAM-V in the VRX simulator (Sydney Regatta).</span></p></blockquote><hr><h2><span class="">📋 Objetivo / Objective</span></h2><h3><span class="">🇪🇸 Español</span></h3><p class="ds-markdown-paragraph"><span class="">Implementar un controlador </span><strong><span class="">proporcional puro</span></strong><span class=""> de la forma:</span></p><p class="ds-markdown-paragraph"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>K</mi><mi>p</mi></msub><mo>⋅</mo><mi>e</mi></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span></p><p class="ds-markdown-paragraph"><span class="">donde:</span></p><ul><li><p class="ds-markdown-paragraph"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span><span class=""> = señal de control (velocidad lineal aplicada a ambos thrusters)</span></p></li><li><p class="ds-markdown-paragraph"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>p</mi></msub></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class=""> = ganancia proporcional (ajustable como variable global)</span></p></li><li><p class="ds-markdown-paragraph"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span><span class=""> = error de posición = </span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mo stretchy="false">(</mo><mi>X</mi><mo>−</mo><msub><mi>X</mi><mi>G</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>Y</mi><mo>−</mo><msub><mi>Y</mi><mi>G</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.305em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">G</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">G</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span></span></span></span></p></li></ul><p class="ds-markdown-paragraph"><span class="">El objetivo es </span><strong><span class="">observar el comportamiento del WAM-V</span></strong><span class=""> navegando hacia un punto goal (B) desde una posición inicial (A), y </span><strong><span class="">analizar el efecto de un controlador P puro sobre la trayectoria</span></strong><span class="">.</span></p><h3><span class="">🇬🇧 English</span></h3><p class="ds-markdown-paragraph"><span class="">Implement a </span><strong><span class="">pure proportional</span></strong><span class=""> controller of the form:</span></p><p class="ds-markdown-paragraph"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><msub><mi>K</mi><mi>p</mi></msub><mo>⋅</mo><mi>e</mi></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span></p><p class="ds-markdown-paragraph"><span class="">where:</span></p><ul><li><p class="ds-markdown-paragraph"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span><span class=""> = control signal (linear speed applied to both thrusters)</span></p></li><li><p class="ds-markdown-paragraph"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>p</mi></msub></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class=""> = proportional gain (adjustable as a global variable)</span></p></li><li><p class="ds-markdown-paragraph"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span><span class=""> = position error = </span><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mo stretchy="false">(</mo><mi>X</mi><mo>−</mo><msub><mi>X</mi><mi>G</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>Y</mi><mo>−</mo><msub><mi>Y</mi><mi>G</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.24em;vertical-align:-0.305em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.935em;"><span class="svg-align" style="top:-3.2em;"><span class="pstrut" style="height:3.2em;"></span><span class="mord" style="padding-left:1em;"><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">X</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">G</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">Y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">G</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span><span style="top:-2.895em;"><span class="pstrut" style="height:3.2em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.28em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.28em" viewBox="0 0 400000 1296" preserveAspectRatio="xMinYMin slice"></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.305em;"><span></span></span></span></span></span></span></span></span></p></li></ul><p class="ds-markdown-paragraph"><span class="">The goal is to </span><strong><span class="">observe the WAM-V's behavior</span></strong><span class=""> navigating toward a goal point (B) from an initial position (A), and </span><strong><span class="">analyze the effect of a pure P controller on the trajectory</span></strong><span class="">.</span></p><hr><h2><span class="">🛠️ Entorno / Environment</span></h2><div class="ds-scroll-area ds-scroll-area--show-on-focus-within ds-scroll-area--enabled _1210dd7 c03cafe9" style="--container-height: 369px;"><div class="ds-scroll-area__gutters" style="--container-height: 369px; position: sticky; top: 0px; left: 0px; right: 0px; width: 100%; height: 0px;"><div class="ds-scroll-area__horizontal-gutter" style="left: 0px; right: 0px; display: block; top: calc(var(--container-height) - 14px); height: 8px;"></div><div class="ds-scroll-area__vertical-gutter" style="right: 3px; top: 3px; bottom: calc(0px - var(--container-height) + 3px); width: 8px;"></div></div>
+Componente / Component | Versión / Version
+-- | --
+Sistema Operativo / OS | Ubuntu 24.04 nativo / native
+Framework | ROS 2 Jazzy
+Simulador / Simulator | Gazebo Harmonic
+Simulador USV | VRX
+Mundo / World | sydney_regatta.sdf
+Lenguaje / Language | Python 3.12
+Visualización / Visualization | RViz2 + Visualizador v6
 
-> **ES:** Implementación y análisis experimental del controlador proporcional puro `u = Kp · e` aplicado al WAM-V en el simulador VRX (Sydney Regatta).
-
-> **EN:** Implementation and experimental analysis of the pure proportional controller `u = Kp · e` applied to the WAM-V in the VRX simulator (Sydney Regatta).
-
----
-
-## 📋 Objetivo / Objective
-
-**ES**
-Implementar un controlador **proporcional puro** de la forma:
-
-$$u = K_p \cdot e$$
-
-donde:
-
-- $u$ = señal de control (velocidad lineal aplicada a ambos thrusters)
-- $K_p$ = ganancia proporcional (ajustable como variable global)
-- $e$ = error de posición = $\sqrt{(X - X_G)^2 + (Y - Y_G)^2}$
-
-El objetivo es **observar el comportamiento del WAM-V** navegando hacia un punto goal (B) desde una posición inicial (A), y **analizar el efecto de un controlador P puro sobre la trayectoria**.
-
-**EN**
-Implement a **pure proportional** controller of the form:
-
-$$u = K_p \cdot e$$
-
-where:
-
-- $u$ = control signal (linear speed applied to both thrusters)
-- $K_p$ = proportional gain (adjustable as a global variable)
-- $e$ = position error = $\sqrt{(X - X_G)^2 + (Y - Y_G)^2}$
-
-The goal is to **observe the WAM-V's behavior** navigating toward a goal point (B) from an initial position (A), and **analyze the effect of a pure P controller on the trajectory**.
-
----
-
-## 🛠️ Entorno / Environment
-
-| Componente / Component | Versión / Version |
-|------------------------|-------------------|
-| Sistema Operativo / OS | Ubuntu 24.04 nativo / native |
-| Framework | ROS 2 Jazzy |
-| Simulador / Simulator | Gazebo Harmonic |
-| Simulador USV | VRX |
-| Mundo / World | `sydney_regatta.sdf` |
-| Lenguaje / Language | Python 3.12 |
-| Visualización / Visualization | RViz2 + Visualizador v6 |
-
----
-
-## ⚙️ Variables globales / Global Variables
-
-Todas las variables ajustables están al inicio del script:
-
-```python
-# ============================================================
-# ============  VARIABLES GLOBALES AJUSTABLES  ===============
-# ============================================================
-
-# --- Ganancia proporcional (cámbiala aquí) ---
-KP = 1.0
-
-# --- Posición inicial conocida (punto A) ---
-X_START = -532.05
-Y_START = 162.03
-
-# --- Posición del Goal (punto B) ---
-X_GOAL = -560.0
-Y_GOAL = 150.0
-
-# --- Límites y umbrales ---
-POTENCIA_MAX      = 400.0
-DISTANCIA_LLEGADA = 3.0
-
-# --- Topic de Gazebo para leer la pose ---
-GZ_POSE_TOPIC = '/world/sydney_regatta/dynamic_pose/info'
-
-# --- Frecuencia de control (Hz) ---
-CONTROL_HZ = 20.0
-
-# --- Carpeta del CSV ---
-CSV_DIR = os.path.expanduser('~/vrx_ws/logs')
-
-Descripción / Description
-
-<!DOCTYPE html>
-
-<html>
-<head>
-	
-	
-	<title></title>
-	
-</head>
-
-<body>
-
-Variable | Valor / Value | Descripción / Description
--- | -- | --
-KP | 1 | Ganancia proporcional / Proportional gain
-X_START, Y_START | (-532.05, 162.03) | Posición inicial (A) / Initial position (A)
-X_GOAL, Y_GOAL | (-560.00, 150.00) | Posición objetivo (B) / Goal position (B)
-POTENCIA_MAX | 400 | Saturación de thrusters / Thruster saturation
-DISTANCIA_LLEGADA | 3.0 m | Umbral de "llegó" / "Arrived" threshold
-CONTROL_HZ | 20 Hz | Frecuencia de control / Control frequency
-  |   |  
-
-
-</body>
-
-</html>
+</div>
