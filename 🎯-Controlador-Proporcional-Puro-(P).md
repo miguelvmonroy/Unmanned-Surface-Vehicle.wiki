@@ -36,3 +36,16 @@ Visualización / Visualization | RViz2 + Visualizador v6
 <span></span>
 <span><span class="token comment"># --- Carpeta del CSV ---</span></span>
 <span>CSV_DIR <span class="token operator">=</span> os<span class="token punctuation">.</span>path<span class="token punctuation">.</span>expanduser<span class="token punctuation">(</span><span class="token string">'~/vrx_ws/logs'</span><span class="token punctuation">)</span></span></pre></div>
+
+<h1><span class="">Controlador A→B — Control Proporcional Puro</span></h1><p class="ds-markdown-paragraph"><span class="">Controlador proporcional puro que lleva el WAM-V desde un punto </span><strong><span class="">A</span></strong><span class=""> hasta un punto </span><strong><span class="">B</span></strong><span class=""> en simulación VRX/Gazebo, con registro CSV de toda la trayectoria.</span></p><hr><h2><span class="">📋 Parámetros configurables</span></h2><div class="ds-scroll-area ds-scroll-area--show-on-focus-within ds-scroll-area--enabled _1210dd7 c03cafe9" style="--container-height: 323px;"><div class="ds-scroll-area__gutters" style="--container-height: 323px; position: sticky; top: 0px; left: 0px; right: 0px; width: 100%; height: 0px;"><div class="ds-scroll-area__horizontal-gutter" style="left: 0px; right: 0px; display: block; top: calc(var(--container-height) - 14px); height: 8px;"></div><div class="ds-scroll-area__vertical-gutter" style="right: 3px; top: 3px; bottom: calc(0px - var(--container-height) + 3px); width: 8px;"></div></div>
+Variable | Valor / Value | Descripción / Description
+-- | -- | --
+KP | 1.0 | Ganancia proporcional / Proportional gain
+X_START, Y_START | (-532.05, 162.03) | Posición inicial (A) / Initial position (A)
+X_GOAL, Y_GOAL | (-560.00, 150.00) | Posición objetivo (B) / Goal position (B)
+POTENCIA_MAX | 400.0 | Saturación de thrusters / Thruster saturation
+DISTANCIA_LLEGADA | 3.0 m | Umbral de "llegó" / "Arrived" threshold
+CONTROL_HZ | 20 Hz | Frecuencia de control / Control frequency
+
+</div><p class="ds-markdown-paragraph"><strong><span class="">Ejemplo / Example:</span></strong></p><div class="md-code-block md-code-block-light"><div class="md-code-block-banner-wrap"><div class="md-code-block-banner md-code-block-banner-lite"><div class="_121d384"><div class="d2a24f03"><span class="d813de27">text</span></div></div></div></div><pre><span>t_s,left_thrust,right_thrust,heading_deg,X,Y,X_start,Y_start,X_goal,Y_goal,error_e,u,Kp</span>
+<span>0.1506,30.2053,30.2053,57.3020,-532.2641,161.9616,-532.0500,162.0300,-560.0000,150.0000,30.2053,30.2053,1.0</span></pre></div>
