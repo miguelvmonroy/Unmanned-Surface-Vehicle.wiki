@@ -103,7 +103,7 @@ This is **NOT a code error** — it's a structural limitation of the pure P cont
 
 ### Registro en terminal / Terminal Logs
 
-![Terminal Logs](<img width="362" height="415" alt="image" src="https://github.com/user-attachments/assets/69bfc67c-c82e-4d8e-9872-76a1c6625b95" />)
+![Terminal Logs](https://github.com/user-attachments/assets/69bfc67c-c82e-4d8e-9872-76a1c6625b95)
 
 ---
 
