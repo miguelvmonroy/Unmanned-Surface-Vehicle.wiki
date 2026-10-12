@@ -80,7 +80,7 @@ This is **NOT a code error** — it's a structural limitation of the pure P cont
 
 ### Gráfica de análisis / Analysis Plot
 
-![Kp1.0_analisis](img/Kp1.0_analisis.png)
+![Kp1.0_analisis](<img width="963" height="957" alt="image" src="https://github.com/user-attachments/assets/e15f440b-08dd-4f26-a713-a8c2f405f6d5" />)
 
 **6 paneles / 6 panels:**
 
