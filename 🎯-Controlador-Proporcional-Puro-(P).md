@@ -95,7 +95,7 @@ This is **NOT a code error** — it's a structural limitation of the pure P cont
 
 ### Simulación en Gazebo / Gazebo Simulation
 
-![Gazebo](img/gazebo.png)
+![Gazebo](<img width="952" height="806" alt="image" src="https://github.com/user-attachments/assets/39992621-0f2c-47be-824f-f5862dc06508" />)
 
 ### Visualización en RViz2 / RViz2 Visualization
 
