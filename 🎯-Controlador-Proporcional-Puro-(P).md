@@ -99,7 +99,7 @@ This is **NOT a code error** — it's a structural limitation of the pure P cont
 
 ### Visualización en RViz2 / RViz2 Visualization
 
-![RViz2](img/rviz.png)
+![RViz2](https://github.com/user-attachments/assets/57f25ba0-d72f-4b8a-92ce-7d79f48391bb)
 
 ### Registro en terminal / Terminal Logs
 
