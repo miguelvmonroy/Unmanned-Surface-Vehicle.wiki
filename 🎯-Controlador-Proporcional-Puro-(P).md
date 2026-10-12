@@ -106,6 +106,8 @@ This is **NOT a code error** — it's a structural limitation of the pure P cont
 ![Terminal Logs](https://github.com/user-attachments/assets/69bfc67c-c82e-4d8e-9872-76a1c6625b95)
 
 ![Excel Logs](https://github.com/user-attachments/assets/8137189b-6f34-40ca-855b-9e30e5a19e5b)
+
+File csv
 [Kp1.0_corrida_completa.csv](https://github.com/user-attachments/files/33317189/Kp1.0_corrida_completa.csv)
 
 ---
