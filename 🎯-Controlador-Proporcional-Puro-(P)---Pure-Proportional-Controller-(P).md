@@ -1,3 +1,67 @@
+# 🎯 Controlador Proporcional Puro (P) / Pure Proportional Controller (P)
+
+> **ES:** Implementación y análisis experimental del controlador proporcional puro `u = Kp · e` aplicado al WAM-V en el simulador VRX (Sydney Regatta).
+>
+> **EN:** Implementation and experimental analysis of the pure proportional controller `u = Kp · e` applied to the WAM-V in the VRX simulator (Sydney Regatta).
+
+---
+
+## 🧠 Introducción conceptual / Conceptual Introduction
+
+### 🇪🇸 Español
+
+Un controlador **proporcional (P)** es el tipo más simple de controlador de lazo cerrado. La señal de control `u` es **proporcional al error** `e`:
+
+$$u(t) = K_p \cdot e(t)$$
+
+**Características fundamentales:**
+
+- **Sin término integral (I)**: no elimina el error en estado estacionario.
+- **Sin término derivativo (D)**: no amortigua las oscilaciones.
+- **Fácil de implementar**: solo una ganancia que ajustar.
+- **Respuesta rápida**: reacciona inmediatamente al error.
+
+En este proyecto, el error se define como la **distancia euclidiana** entre la posición actual del WAM-V y el goal:
+
+$$e = \sqrt{(X - X_G)^2 + (Y - Y_G)^2}$$
+
+Donde:
+
+- $(X, Y)$ = posición actual del WAM-V
+- $(X_G, Y_G)$ = posición del goal (punto B)
+
+La señal de control `u` se aplica **igual a ambos thrusters**, produciendo un **avance proporcional a la distancia** al goal.
+
+**Limitación conocida:** un P puro sobre distancia **no corrige el rumbo**. Si el WAM-V arranca con un heading que no apunta al goal, se desviará. Esta limitación se demuestra experimentalmente en este documento.
+
+### 🇬🇧 English
+
+A **proportional (P)** controller is the simplest type of closed-loop controller. The control signal `u` is **proportional to the error** `e`:
+
+$$u(t) = K_p \cdot e(t)$$
+
+**Fundamental characteristics:**
+
+- **No integral term (I)**: does not eliminate steady-state error.
+- **No derivative term (D)**: does not damp oscillations.
+- **Easy to implement**: only one gain to tune.
+- **Fast response**: reacts immediately to error.
+
+In this project, the error is defined as the **Euclidean distance** between the WAM-V's current position and the goal:
+
+$$e = \sqrt{(X - X_G)^2 + (Y - Y_G)^2}$$
+
+Where:
+
+- $(X, Y)$ = current WAM-V position
+- $(X_G, Y_G)$ = goal position (point B)
+
+The control signal `u` is applied **equally to both thrusters**, producing a **forward motion proportional to the distance** to the goal.
+
+**Known limitation:** a pure P over distance **does not correct heading**. If the WAM-V starts with a heading that does not point to the goal, it will drift away. This limitation is experimentally demonstrated in this document.
+
+---
+
 ## 📊 Estructura del CSV / CSV Structure
 
 El script genera un CSV en `~/vrx_ws/logs/` con el siguiente formato:
@@ -105,10 +169,13 @@ This is **NOT a code error** — it's a structural limitation of the pure P cont
 
 ![Terminal Logs](https://github.com/user-attachments/assets/69bfc67c-c82e-4d8e-9872-76a1c6625b95)
 
+### Registro en Excel / Excel Logs
+
 ![Excel Logs](https://github.com/user-attachments/assets/8137189b-6f34-40ca-855b-9e30e5a19e5b)
 
-File csv
-[Kp1.0_corrida_completa.csv](https://github.com/user-attachments/files/33317189/Kp1.0_corrida_completa.csv)
+### Archivo CSV / CSV File
+
+📄 [Kp1.0_corrida_completa.csv](https://github.com/user-attachments/files/33317189/Kp1.0_corrida_completa.csv)
 
 ---
 
@@ -204,62 +271,3 @@ python3 ~/Desktop/"proyecto de maestria"/controladores/"controlador proporcional
 - **Simulador:** Gazebo Harmonic + VRX
 - **Mundo:** `sydney_regatta.sdf`
 - **Visualizador:** `visualizar_trayectoria_v6.py`
-
-
-
-
-## 🧠 Introducción conceptual / Conceptual Introduction
-
-**ES**
-
-Un controlador **proporcional (P)** es el tipo más simple de controlador de lazo cerrado. La señal de control `u` es **proporcional al error** `e`:
-
-$$u(t) = K_p \cdot e(t)$$
-
-**Características fundamentales:**
-
-- **Sin término integral (I)**: no elimina el error en estado estacionario.
-- **Sin término derivativo (D)**: no amortigua las oscilaciones.
-- **Fácil de implementar**: solo una ganancia que ajustar.
-- **Respuesta rápida**: reacciona inmediatamente al error.
-
-En este proyecto, el error se define como la **distancia euclidiana** entre la posición actual del WAM-V y el goal:
-
-$$e = \sqrt{(X - X_G)^2 + (Y - Y_G)^2}$$
-
-Donde:
-
-- $(X, Y)$ = posición actual del WAM-V
-- $(X_G, Y_G)$ = posición del goal (punto B)
-
-La señal de control `u` se aplica **igual a ambos thrusters**, produciendo un **avance proporcional a la distancia** al goal.
-
-**Limitación conocida:** un P puro sobre distancia **no corrige el rumbo**. Si el WAM-V arranca con un heading que no apunta al goal, se desviará. Esta limitación se demuestra experimentalmente en este documento.
-
-**EN**
-
-A **proportional (P)** controller is the simplest type of closed-loop controller. The control signal `u` is **proportional to the error** `e`:
-
-$$u(t) = K_p \cdot e(t)$$
-
-**Fundamental characteristics:**
-
-- **No integral term (I)**: does not eliminate steady-state error.
-- **No derivative term (D)**: does not damp oscillations.
-- **Easy to implement**: only one gain to tune.
-- **Fast response**: reacts immediately to error.
-
-In this project, the error is defined as the **Euclidean distance** between the WAM-V's current position and the goal:
-
-$$e = \sqrt{(X - X_G)^2 + (Y - Y_G)^2}$$
-
-Where:
-
-- $(X, Y)$ = current WAM-V position
-- $(X_G, Y_G)$ = goal position (point B)
-
-The control signal `u` is applied **equally to both thrusters**, producing a **forward motion proportional to the distance** to the goal.
-
-**Known limitation:** a pure P over distance **does not correct heading**. If the WAM-V starts with a heading that does not point to the goal, it will drift away. This limitation is experimentally demonstrated in this document.
-
----
