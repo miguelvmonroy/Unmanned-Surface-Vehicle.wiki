@@ -199,3 +199,62 @@ python3 ~/Desktop/"proyecto de maestria"/controladores/"controlador proporcional
 - **Simulador:** Gazebo Harmonic + VRX
 - **Mundo:** `sydney_regatta.sdf`
 - **Visualizador:** `visualizar_trayectoria_v6.py`
+
+
+
+
+## 🧠 Introducción conceptual / Conceptual Introduction
+
+**ES**
+
+Un controlador **proporcional (P)** es el tipo más simple de controlador de lazo cerrado. La señal de control `u` es **proporcional al error** `e`:
+
+$$u(t) = K_p \cdot e(t)$$
+
+**Características fundamentales:**
+
+- **Sin término integral (I)**: no elimina el error en estado estacionario.
+- **Sin término derivativo (D)**: no amortigua las oscilaciones.
+- **Fácil de implementar**: solo una ganancia que ajustar.
+- **Respuesta rápida**: reacciona inmediatamente al error.
+
+En este proyecto, el error se define como la **distancia euclidiana** entre la posición actual del WAM-V y el goal:
+
+$$e = \sqrt{(X - X_G)^2 + (Y - Y_G)^2}$$
+
+Donde:
+
+- $(X, Y)$ = posición actual del WAM-V
+- $(X_G, Y_G)$ = posición del goal (punto B)
+
+La señal de control `u` se aplica **igual a ambos thrusters**, produciendo un **avance proporcional a la distancia** al goal.
+
+**Limitación conocida:** un P puro sobre distancia **no corrige el rumbo**. Si el WAM-V arranca con un heading que no apunta al goal, se desviará. Esta limitación se demuestra experimentalmente en este documento.
+
+**EN**
+
+A **proportional (P)** controller is the simplest type of closed-loop controller. The control signal `u` is **proportional to the error** `e`:
+
+$$u(t) = K_p \cdot e(t)$$
+
+**Fundamental characteristics:**
+
+- **No integral term (I)**: does not eliminate steady-state error.
+- **No derivative term (D)**: does not damp oscillations.
+- **Easy to implement**: only one gain to tune.
+- **Fast response**: reacts immediately to error.
+
+In this project, the error is defined as the **Euclidean distance** between the WAM-V's current position and the goal:
+
+$$e = \sqrt{(X - X_G)^2 + (Y - Y_G)^2}$$
+
+Where:
+
+- $(X, Y)$ = current WAM-V position
+- $(X_G, Y_G)$ = goal position (point B)
+
+The control signal `u` is applied **equally to both thrusters**, producing a **forward motion proportional to the distance** to the goal.
+
+**Known limitation:** a pure P over distance **does not correct heading**. If the WAM-V starts with a heading that does not point to the goal, it will drift away. This limitation is experimentally demonstrated in this document.
+
+---
