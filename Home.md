@@ -1,122 +1,70 @@
-# Autonomous Boat — Autonomous Navigation Project
+# 🚤 Lancha Autónoma — Wiki Resumida
 
-> **ES:** Bienvenido a la wiki del proyecto **Lancha Autónoma** (USV — Unmanned Surface Vehicle).
-
-> **EN:** Welcome to the **Autonomous Boat** (USV — Unmanned Surface Vehicle) project wiki.
-
----
-
-## 🎯 Project Objectives / Objetivos del Proyecto
-
-**EN**
-1. Develop an autonomous boat for navigation in aquatic environments
-2. Implement control and autonomous navigation systems
-3. Validate algorithms via VRX simulation
-4. Deploy to real hardware for field testing
-
-**ES**
-1. Desarrollar una lancha autónoma para navegación en entornos acuáticos
-2. Implementar sistemas de control y navegación autónoma
-3. Validar los algoritmos mediante simulación VRX
-4. Desplegar en hardware real para pruebas de campo
+> **ES:** Wiki del proyecto **Lancha Autónoma** (USV — Unmanned Surface Vehicle).
+>
+> **EN:** Wiki of the **Autonomous Boat** (USV — Unmanned Surface Vehicle) project.
 
 ---
 
-## 🛠️ Key Technologies / Tecnologías Clave
+## 🎯 Objetivo / Objective
 
-| Technology / Tecnología | Version / Versión | Purpose / Propósito |
-|--------------------------|-------------------|----------------------|
-| ROS 2 | Jazzy | Robotics framework / Framework de robótica |
-| Gazebo | Harmonic | 3D simulator / Simulador 3D |
-| VRX | Latest / Última | USV simulator / Simulador USV |
-| Python | 3.12 | Control scripts / Scripts de control |
-| C++ | 17 | ROS 2 nodes / Nodos ROS 2 |
+**ES:** Desarrollar una lancha autónoma para navegación en entornos acuáticos, implementando sistemas de control y navegación autónoma, validando algoritmos en simulación (VRX) y desplegando en hardware real.
+
+**EN:** Develop an autonomous boat for navigation in aquatic environments, implementing control and autonomous navigation systems, validating algorithms in simulation (VRX), and deploying to real hardware.
 
 ---
 
-## 📊 Project Status / Estado del Proyecto
+## 🛠️ Tecnologías / Technologies
 
-| Module / Módulo | Status / Estado | Progress / Progreso |
-|------------------|------------------|----------------------|
-| VRX Simulation / Simulación VRX | ✅ | 100% |
-| Manual Control / Control Manual | ✅ | 100% |
-| Sensor Monitoring / Monitoreo de Sensores | ✅ | 100% |
-| Autonomous Navigation / Navegación Autónoma | 🔄 | 40% |
-| Hardware Testing / Pruebas de Hardware | ⏳ | 0% |
-
----
-
-## 📚 Quick Navigation / Navegación Rápida
-
-- [🔧 Installation Guide / Guía de Instalación](Installation)
-- [🚤 VRX Simulation / Simulación VRX](VRX-Simulation)
-- [🌊 Sea Profiles / Perfiles de Mar](Sea-Profiles)
-- [📊 Sensors and Topics / Sensores y Tópicos](Sensors-and-Topics)
+| Tecnología | Versión | Propósito |
+|---|---|---|
+| ROS 2 | Jazzy | Framework de robótica |
+| Gazebo | Harmonic | Simulador 3D |
+| VRX | Última | Simulador USV |
+| Python | 3.12 | Scripts de control |
+| C++ | 17 | Nodos ROS 2 |
 
 ---
 
-## 🤝 Contributions / Contribuciones
+## 📊 Estado del Proyecto / Project Status
 
-**EN:** Contributions are welcome. Please follow these steps:
-
-1. Fork the project
-2. Create your feature branch:
-   ```bash
-   git checkout -b feature/AmazingFeature
-   ```
-3. Commit your changes:
-   ```bash
-   git commit -m 'Add some AmazingFeature'
-   ```
-4. Push to the branch:
-   ```bash
-   git push origin feature/AmazingFeature
-   ```
-5. Open a Pull Request
-
-Check the [Contribution Guide](https://github.com/miguelvmonroy/lancha-autonoma/wiki/Contribuciones) for more details.
-
-**ES:** Las contribuciones son bienvenidas. Sigue estos pasos:
-
-1. Haz un fork del proyecto
-2. Crea tu rama de funcionalidad:
-   ```bash
-   git checkout -b feature/AmazingFeature
-   ```
-3. Haz commit de tus cambios:
-   ```bash
-   git commit -m 'Add some AmazingFeature'
-   ```
-4. Sube los cambios a la rama:
-   ```bash
-   git push origin feature/AmazingFeature
-   ```
-5. Abre un Pull Request
-
-Consulta la [Guía de Contribución](https://github.com/miguelvmonroy/lancha-autonoma/wiki/Contribuciones) para más detalles.
+| Módulo | Estado | Progreso |
+|---|---|---|
+| Simulación VRX | ✅ | 100% |
+| Control Manual | ✅ | 100% |
+| Monitoreo de Sensores | ✅ | 100% |
+| Navegación Autónoma | 🔄 | 40% |
+| Pruebas de Hardware | ⏳ | 0% |
 
 ---
 
-## 📄 License / Licencia
+## 🖥️ Hardware
 
-**EN:** This project is licensed under the MIT License — see the [LICENSE](https://license/) file for details.
+| Componente | Especificación |
+|---|---|
+| Portátil | ASUS TUF Gaming F15 (FX506HC) |
+| CPU | Intel Core i5-11400H |
+| RAM | 32 GB |
+| GPU | NVIDIA GeForce RTX 3050 Mobile |
 
-**ES:** Este proyecto está bajo la Licencia MIT — consulta el archivo [LICENSE](https://license/) para más detalles.
+**Distribución de discos:**
 
----
-
-## 📞 Contact / Contacto
-
-- **Miguel V. Monroy**
-- 📧 miguelvmonroy@gmail.com
-- 🔗 [GitHub](https://github.com/miguelvmonroy)
-
----
-
-⭐ **EN:** If you like this project, don't forget to star it on GitHub!
-
-⭐ **ES:** Si te gusta este proyecto, ¡no olvides darle una estrella en GitHub!
+- `nvme0n1` (512 GB) — Windows 11
+- `nvme1n1` (1 TB) — Ubuntu + Backup
 
 ---
 
-*Last update / Última actualización: September 2026 / Septiembre 2026*
+## 🔧 Instalación / Installation
+
+### Requisitos
+
+- Windows 11 con WSL2 (o Ubuntu nativo)
+- 20 GB de disco disponible
+- 8 GB RAM mínimo (16 GB recomendado)
+
+### Pasos principales
+
+1. **WSL2 + Ubuntu 24.04**
+
+```powershell
+wsl --install -d Ubuntu-24.04
