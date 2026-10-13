@@ -68,3 +68,16 @@
 
 ```powershell
 wsl --install -d Ubuntu-24.04
+
+## Gazebo Harmonic
+
+sudo apt install gz-harmonic -y
+
+
+
+## ROS 2 Jazzy
+
+sudo apt install ros-jazzy-desktop-full -y
+
+echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
+
