@@ -1,4 +1,4 @@
-# 🚤 Lancha Autónoma — Wiki Resumida
+# 🚤 Lancha Autónoma — Wiki 
 
 > **ES:** Wiki del proyecto **Lancha Autónoma** (USV — Unmanned Surface Vehicle).
 >
