@@ -464,18 +464,6 @@ OpenGL renderer string: D3D12 (NVIDIA GeForce RTX 3050 Laptop GPU)
 
 ---
 
-## 📚 Navegación Rápida / Quick Navigation
-
-- 🔧 [Guía de Instalación](Installation)
-- 🚤 [Simulación VRX](VRX-Simulation)
-- 🌊 [Perfiles de Mar](Sea-Profiles)
-- 📊 [Sensores y Tópicos](Sensors-and-Topics)
-- 🎮 [Control del WAM-V](Boat-Control)
-- 🧭 [Navegación Autónoma A→B](Autonomous-Navigation)
-- 📈 [Visualizador de Trayectoria](Visualizer-v6)
-
----
-
 ## 🤝 Contribuciones / Contributions
 
 **ES:** Las contribuciones son bienvenidas. Sigue estos pasos:
